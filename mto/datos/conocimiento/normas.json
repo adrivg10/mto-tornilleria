@@ -1,0 +1,408 @@
+{
+ "descripcion": "Normas: correspondencias DIN -> ISO del cliente (N02.01.a) y conocimiento por norma: tipos de componente que define (V02.03), material que fija (I01.02.c) y calidades que admite.",
+ "equivalencias_din_iso": {
+  "fuente": {
+   "tipo": "CLIENTE",
+   "referencia": "Reglas de tornillería §8"
+  },
+  "tabla": {
+   "DIN 84": "ISO 1207",
+   "DIN 440": "ISO 7094",
+   "DIN 603": "ISO 8677",
+   "DIN 912": "ISO 4762",
+   "DIN 913": "ISO 4026",
+   "DIN 916": "ISO 4029",
+   "DIN 931": "ISO 4014",
+   "DIN 933": "ISO 4017",
+   "DIN 934": "ISO 4032",
+   "DIN 935": "ISO 7035",
+   "DIN 936": "ISO 4035",
+   "DIN 960": "ISO 8765",
+   "DIN 961": "ISO 1665",
+   "DIN 963": "ISO 2009",
+   "DIN 965": "ISO 7046",
+   "DIN 980": "ISO 7042",
+   "DIN 982": "ISO 7040",
+   "DIN 985": "ISO 10511",
+   "DIN 6923": "EN 1661",
+   "DIN 7981 C-H": "ISO 7049",
+   "DIN 7982 C-H": "ISO 7050",
+   "DIN 7985": "ISO 7045",
+   "DIN 7991": "ISO 10642",
+   "DIN 9021": "ISO 7093",
+   "DIN 125": "ISO 7089",
+   "DIN 125 A": "ISO 7089"
+  }
+ },
+ "normas": {
+  "ISO 1207": {
+   "tipos": [
+    "TORNILLO"
+   ],
+   "cita": "ISO 1207: norma de producto de tornillos",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ISO 1207"
+   }
+  },
+  "ISO 8677": {
+   "tipos": [
+    "TORNILLO"
+   ],
+   "cita": "ISO 8677: norma de producto de tornillos",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ISO 8677"
+   }
+  },
+  "ISO 4762": {
+   "tipos": [
+    "TORNILLO"
+   ],
+   "cita": "ISO 4762: norma de producto de tornillos",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ISO 4762"
+   }
+  },
+  "ISO 4026": {
+   "tipos": [
+    "TORNILLO"
+   ],
+   "cita": "ISO 4026: norma de producto de tornillos",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ISO 4026"
+   }
+  },
+  "ISO 4029": {
+   "tipos": [
+    "TORNILLO"
+   ],
+   "cita": "ISO 4029: norma de producto de tornillos",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ISO 4029"
+   }
+  },
+  "ISO 4014": {
+   "tipos": [
+    "TORNILLO"
+   ],
+   "cita": "ISO 4014: norma de producto de tornillos",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ISO 4014"
+   }
+  },
+  "ISO 4017": {
+   "tipos": [
+    "TORNILLO"
+   ],
+   "cita": "ISO 4017: norma de producto de tornillos",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ISO 4017"
+   }
+  },
+  "ISO 8765": {
+   "tipos": [
+    "TORNILLO"
+   ],
+   "cita": "ISO 8765: norma de producto de tornillos",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ISO 8765"
+   }
+  },
+  "ISO 2009": {
+   "tipos": [
+    "TORNILLO"
+   ],
+   "cita": "ISO 2009: norma de producto de tornillos",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ISO 2009"
+   }
+  },
+  "ISO 7046": {
+   "tipos": [
+    "TORNILLO"
+   ],
+   "cita": "ISO 7046: norma de producto de tornillos",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ISO 7046"
+   }
+  },
+  "ISO 7049": {
+   "tipos": [
+    "TORNILLO"
+   ],
+   "cita": "ISO 7049: norma de producto de tornillos",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ISO 7049"
+   }
+  },
+  "ISO 7050": {
+   "tipos": [
+    "TORNILLO"
+   ],
+   "cita": "ISO 7050: norma de producto de tornillos",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ISO 7050"
+   }
+  },
+  "ISO 7045": {
+   "tipos": [
+    "TORNILLO"
+   ],
+   "cita": "ISO 7045: norma de producto de tornillos",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ISO 7045"
+   }
+  },
+  "ISO 10642": {
+   "tipos": [
+    "TORNILLO"
+   ],
+   "cita": "ISO 10642: norma de producto de tornillos",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ISO 10642"
+   }
+  },
+  "ISO 4032": {
+   "tipos": [
+    "TUERCA"
+   ],
+   "cita": "ISO 4032: norma de producto de tuercas",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ISO 4032"
+   }
+  },
+  "ISO 7035": {
+   "tipos": [
+    "TUERCA"
+   ],
+   "cita": "ISO 7035: norma de producto de tuercas",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ISO 7035"
+   }
+  },
+  "ISO 4035": {
+   "tipos": [
+    "TUERCA"
+   ],
+   "cita": "ISO 4035: norma de producto de tuercas",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ISO 4035"
+   }
+  },
+  "ISO 7042": {
+   "tipos": [
+    "TUERCA"
+   ],
+   "cita": "ISO 7042: norma de producto de tuercas",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ISO 7042"
+   }
+  },
+  "ISO 7040": {
+   "tipos": [
+    "TUERCA"
+   ],
+   "cita": "ISO 7040: norma de producto de tuercas",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ISO 7040"
+   }
+  },
+  "ISO 10511": {
+   "tipos": [
+    "TUERCA"
+   ],
+   "cita": "ISO 10511: norma de producto de tuercas",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ISO 10511"
+   }
+  },
+  "EN 1661": {
+   "tipos": [
+    "TUERCA"
+   ],
+   "cita": "EN 1661: tuercas hexagonales con brida (sustituida por ISO 4161)",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "EN 1661"
+   }
+  },
+  "ISO 7089": {
+   "tipos": [
+    "ARANDELA"
+   ],
+   "cita": "ISO 7089: norma de producto de arandelas",
+   "calidades_admitidas": [
+    "200HV",
+    "300HV"
+   ],
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ISO 7089"
+   }
+  },
+  "ISO 7094": {
+   "tipos": [
+    "ARANDELA"
+   ],
+   "cita": "ISO 7094: norma de producto de arandelas",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ISO 7094"
+   }
+  },
+  "ISO 7093": {
+   "tipos": [
+    "ARANDELA"
+   ],
+   "cita": "ISO 7093: arandelas planas de serie grande (ISO 7093-1 grado A, ISO 7093-2 grado C)",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ISO 7093"
+   }
+  },
+  "DIN 975": {
+   "tipos": [
+    "VARILLA ROSCADA",
+    "ESPARRAGO"
+   ],
+   "cita": "DIN 975 (retirada): varillas roscadas (Gewindestangen); también se usa para espárragos cortados de varilla",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "DIN 975"
+   }
+  },
+  "ASTM A194": {
+   "tipos": [
+    "TUERCA"
+   ],
+   "cita": "ASTM A194: tuercas para alta presion/temperatura",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ASTM A194"
+   }
+  },
+  "ASTM F436": {
+   "tipos": [
+    "ARANDELA"
+   ],
+   "cita": "ASTM F436: arandelas de acero templado",
+   "material": "AC",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ASTM F436"
+   }
+  },
+  "ASTM A193": {
+   "tipos": [
+    "TORNILLO",
+    "ESPARRAGO",
+    "VARILLA ROSCADA"
+   ],
+   "cita": "ASTM A193: material de pernos y esparragos",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ASTM A193"
+   }
+  },
+  "DIN 912": {
+   "tipos": [
+    "TORNILLO"
+   ],
+   "cita": "DIN 912: tornillos de cabeza cilindrica con hexagono interior (Zylinderschrauben mit Innensechskant)",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "DIN 912"
+   }
+  },
+  "DIN 931": {
+   "tipos": [
+    "TORNILLO"
+   ],
+   "cita": "DIN 931: tornillos de cabeza hexagonal con vastago (Sechskantschrauben mit Schaft)",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "DIN 931"
+   }
+  },
+  "DIN 933": {
+   "tipos": [
+    "TORNILLO"
+   ],
+   "cita": "DIN 933: tornillos de cabeza hexagonal de rosca completa (Sechskantschrauben mit Gewinde bis Kopf)",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "DIN 933"
+   }
+  },
+  "DIN 934": {
+   "tipos": [
+    "TUERCA"
+   ],
+   "cita": "DIN 934: tuercas hexagonales (Sechskantmuttern)",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "DIN 934"
+   }
+  },
+  "DIN 985": {
+   "tipos": [
+    "TUERCA"
+   ],
+   "cita": "DIN 985: tuercas hexagonales con inserto no metalico, forma baja (Sechskantmuttern mit Klemmteil, niedrige Form)",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "DIN 985"
+   }
+  },
+  "DIN 125": {
+   "tipos": [
+    "ARANDELA"
+   ],
+   "cita": "DIN 125: arandelas planas (Scheiben)",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "DIN 125"
+   }
+  },
+  "DIN 125 A": {
+   "tipos": [
+    "ARANDELA"
+   ],
+   "cita": "DIN 125: arandelas planas, forma A (sin chaflán) (Scheiben)",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "DIN 125 A"
+   }
+  },
+  "ASTM A320": {
+   "tipos": [
+    "ESPARRAGO",
+    "TORNILLO"
+   ],
+   "cita": "ASTM A320: pernería de acero aleado e inoxidable para baja temperatura",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ASTM A320"
+   }
+  }
+ }
+}

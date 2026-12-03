@@ -1,0 +1,75 @@
+{
+ "descripcion": "Materiales (N01.02.a). Patrones como en nombres.json.",
+ "entradas": [
+  {
+   "valor": "INOX",
+   "patrones": [
+    "ACERO\\s+INOXIDABLE|STAINLESS\\s+STEEL|INOXIDABLE|INOX|STAINLESS|SS"
+   ],
+   "fuente": {
+    "tipo": "MIXTA",
+    "referencia": "Reglas de tornillería §4 + ampliación del diccionario"
+   }
+  },
+  {
+   "valor": "AC",
+   "patrones": [
+    "ACERO\\s+AL\\s+CARBONO|CARBON\\s+STEEL|ACERO|STEEL"
+   ],
+   "fuente": {
+    "tipo": "CLIENTE",
+    "referencia": "Reglas de tornillería §4"
+   }
+  },
+  {
+   "valor": "LATON",
+   "patrones": [
+    "LATON|BRASS"
+   ],
+   "fuente": {
+    "tipo": "CLIENTE",
+    "referencia": "Reglas de tornillería §4"
+   }
+  },
+  {
+   "valor": "ALUMINIO",
+   "patrones": [
+    "ALUMINIO|ALUMINIUM|ALUMINUM"
+   ],
+   "fuente": {
+    "tipo": "CLIENTE",
+    "referencia": "Reglas de tornillería §4"
+   }
+  },
+  {
+   "valor": "COBRE",
+   "patrones": [
+    "COBRE|COPPER"
+   ],
+   "fuente": {
+    "tipo": "CLIENTE",
+    "referencia": "Reglas de tornillería §4"
+   }
+  },
+  {
+   "valor": "BRONCE",
+   "patrones": [
+    "BRONCE|BRONZE"
+   ],
+   "fuente": {
+    "tipo": "CLIENTE",
+    "referencia": "Reglas de tornillería §4"
+   }
+  },
+  {
+   "valor": "TITANIO",
+   "patrones": [
+    "TITANIO|TITANIUM"
+   ],
+   "fuente": {
+    "tipo": "CLIENTE",
+    "referencia": "Reglas de tornillería §4"
+   }
+  }
+ ]
+}

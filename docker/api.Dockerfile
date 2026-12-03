@@ -1,0 +1,27 @@
+# Motor de normalizacion + API (FastAPI): usuario sin privilegios, datos en /data.
+FROM python:3.10-slim AS base
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY mto/ mto/
+COPY app/__init__.py app/server.py app/runs.py app/
+COPY app/static/ app/static/
+COPY MTO_ejemplo.xlsx ./
+
+FROM base AS api
+RUN useradd --create-home --uid 10001 mto \
+ && mkdir -p /data && chown mto:mto /data
+USER mto
+ENV MTO_DATA_DIR=/data \
+    MTO_LLM=off \
+    MTO_LLM_CACHE_DIR=/data/cache-llm
+VOLUME ["/data"]
+EXPOSE 8000
+HEALTHCHECK --interval=15s --timeout=5s --start-period=10s --retries=3 \
+  CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4).status == 200 else 1)"
+CMD ["uvicorn", "app.server:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips", "*"]
+

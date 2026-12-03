@@ -1,0 +1,86 @@
+{
+ "descripcion": "Acabados (N01.03). Patrones como en nombres.json; el orden de las entradas importa (YELLOW ZINC PLATED antes que ZINC PLATED).",
+ "entradas": [
+  {
+   "valor": "GALVANIZADO EN CALIENTE",
+   "patrones": [
+    "GALVANIZAD[OA]S?\\s+EN\\s+CALIENTE",
+    "HOT[\\s\\-]*DIP(?:PED)?\\s+GALVANI[ZS]ED",
+    "GALVA",
+    "HDG"
+   ],
+   "fuente": {
+    "tipo": "CLIENTE",
+    "referencia": "Reglas de tornillería §9"
+   }
+  },
+  {
+   "valor": "BICROMATADO",
+   "patrones": [
+    "YELLOW\\s+ZINC[\\s\\-]*PLATED",
+    "BICROMATAD[OA]S?",
+    "YZP"
+   ],
+   "fuente": {
+    "tipo": "CLIENTE",
+    "referencia": "Reglas de tornillería §9"
+   }
+  },
+  {
+   "valor": "CINCADO",
+   "patrones": [
+    "ZINC[\\s\\-]*PLATED",
+    "[CZ]INCAD[OA]S?",
+    "ZN",
+    "ZP"
+   ],
+   "fuente": {
+    "tipo": "CLIENTE",
+    "referencia": "Reglas de tornillería §9"
+   }
+  },
+  {
+   "valor": "GEOMET",
+   "patrones": [
+    "GEOMET"
+   ],
+   "fuente": {
+    "tipo": "CLIENTE",
+    "referencia": "Reglas de tornillería §9"
+   }
+  },
+  {
+   "valor": "DACROMET",
+   "patrones": [
+    "DACROMET"
+   ],
+   "fuente": {
+    "tipo": "CLIENTE",
+    "referencia": "Reglas de tornillería §9"
+   }
+  },
+  {
+   "valor": "PAVONADO",
+   "patrones": [
+    "PAVONAD[OA]S?",
+    "BL",
+    "NEGR[OA]S?"
+   ],
+   "fuente": {
+    "tipo": "CLIENTE",
+    "referencia": "Reglas de tornillería §9"
+   }
+  },
+  {
+   "valor": "FOSFATADO",
+   "patrones": [
+    "FOSFATAD[OA]S?",
+    "PHOSPHATED"
+   ],
+   "fuente": {
+    "tipo": "CLIENTE",
+    "referencia": "Reglas de tornillería §9"
+   }
+  }
+ ]
+}

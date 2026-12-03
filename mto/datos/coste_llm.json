@@ -1,0 +1,35 @@
+{
+ "fecha": "2026-12-03",
+ "modelo": "claude-haiku-5-5",
+ "filas": 40,
+ "sistema": 3,
+ "cache": "sin caché",
+ "llamadas_previstas": {
+  "segmentacion": 15,
+  "fragmento": 28
+ },
+ "fallos": 0,
+ "segmentacion": {
+  "llamadas": 15,
+  "coste_medio_eur": 0.000572,
+  "coste_min_eur": 0.000299,
+  "coste_max_eur": 0.00102,
+  "tokens_entrada_medios": 1465,
+  "tokens_salida_medios": 658,
+  "latencia_media_s": 4.3
+ },
+ "fragmento": {
+  "llamadas": 29,
+  "coste_medio_eur": 0.000367,
+  "coste_min_eur": 0.000262,
+  "coste_max_eur": 0.000542,
+  "tokens_entrada_medios": 1812,
+  "tokens_salida_medios": 318,
+  "latencia_media_s": 3.07
+ },
+ "coste_medio_llamada_eur": 0.000437,
+ "coste_total_eur": 0.019223,
+ "coste_medio_fila_eur": 0.000481,
+ "llamadas_por_fila": 1.1,
+ "latencia_media_fila_s": 3.838
+}

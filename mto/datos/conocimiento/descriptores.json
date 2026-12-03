@@ -1,0 +1,223 @@
+{
+ "descripcion": "Descriptores de forma (E01.04): no cambian el nombre, se conservan y se contrastan con la geometria que define la norma escrita (V02.04). Las frases compuestas se reconocen antes que sus palabras sueltas; el orden importa.",
+ "descriptores": {
+  "ALLEN": {
+   "faceta": "accionamiento",
+   "afirma": "ALLEN",
+   "etiqueta": "Allen"
+  },
+  "HEX": {
+   "faceta": "accionamiento",
+   "afirma": "HEX",
+   "etiqueta": "hexagonal"
+  },
+  "AUTOBLOCANTE": {
+   "faceta": "bloqueo",
+   "afirma": true,
+   "etiqueta": "autoblocante"
+  },
+  "ROSCA_COMPLETA": {
+   "faceta": "rosca",
+   "afirma": "COMPLETA",
+   "etiqueta": "rosca completa"
+  },
+  "ROSCA_PARCIAL": {
+   "faceta": "rosca",
+   "afirma": "PARCIAL",
+   "etiqueta": "rosca parcial"
+  }
+ },
+ "geometrias": [
+  {
+   "faceta": "accionamiento",
+   "valor": "ALLEN",
+   "texto": "hexagono interior (Allen)"
+  },
+  {
+   "faceta": "accionamiento",
+   "valor": "HEX",
+   "texto": "cabeza hexagonal"
+  },
+  {
+   "faceta": "bloqueo",
+   "valor": true,
+   "texto": "autoblocante"
+  },
+  {
+   "faceta": "bloqueo",
+   "valor": false,
+   "texto": "sin bloqueo"
+  },
+  {
+   "faceta": "rosca",
+   "valor": "COMPLETA",
+   "texto": "rosca completa"
+  },
+  {
+   "faceta": "rosca",
+   "valor": "PARCIAL",
+   "texto": "rosca parcial"
+  }
+ ],
+ "frases": [
+  {
+   "patron": "HEXAGONO\\s+INTERIOR",
+   "descriptor": "ALLEN",
+   "compuesta": true
+  },
+  {
+   "patron": "HEX\\.?\\s+SOCKET",
+   "descriptor": "ALLEN",
+   "compuesta": true
+  },
+  {
+   "patron": "SOCKET\\s+HEAD",
+   "descriptor": "ALLEN",
+   "compuesta": true
+  },
+  {
+   "patron": "SELF[\\s\\-]+LOCKING",
+   "descriptor": "AUTOBLOCANTE",
+   "compuesta": true
+  },
+  {
+   "patron": "ROSCA\\s+COMPLETA",
+   "descriptor": "ROSCA_COMPLETA",
+   "compuesta": true
+  },
+  {
+   "patron": "FULL\\s+THREAD",
+   "descriptor": "ROSCA_COMPLETA",
+   "compuesta": true
+  },
+  {
+   "patron": "ROSCA\\s+PARCIAL",
+   "descriptor": "ROSCA_PARCIAL",
+   "compuesta": true
+  },
+  {
+   "patron": "PARTIAL\\s+THREAD",
+   "descriptor": "ROSCA_PARCIAL",
+   "compuesta": true
+  },
+  {
+   "patron": "ALLEN",
+   "descriptor": "ALLEN",
+   "compuesta": false
+  },
+  {
+   "patron": "SOCKET",
+   "descriptor": "ALLEN",
+   "compuesta": false
+  },
+  {
+   "patron": "NYLSTOP",
+   "descriptor": "AUTOBLOCANTE",
+   "compuesta": false
+  },
+  {
+   "patron": "AUTOBLOCANTE",
+   "descriptor": "AUTOBLOCANTE",
+   "compuesta": false
+  },
+  {
+   "patron": "HEXAGONAL",
+   "descriptor": "HEX",
+   "compuesta": false
+  },
+  {
+   "patron": "HEXAGON",
+   "descriptor": "HEX",
+   "compuesta": false
+  },
+  {
+   "patron": "HEX",
+   "descriptor": "HEX",
+   "compuesta": false
+  }
+ ],
+ "palabras_sueltas": [
+  "NYLSTOP"
+ ],
+ "normas": {
+  "DIN 931": {
+   "facetas": {
+    "accionamiento": "HEX",
+    "rosca": "PARCIAL"
+   },
+   "cita": "DIN 931: tornillos de cabeza hexagonal con vastago (Sechskantschrauben mit Schaft)"
+  },
+  "ISO 4014": {
+   "facetas": {
+    "accionamiento": "HEX",
+    "rosca": "PARCIAL"
+   },
+   "cita": "ISO 4014: pernos de cabeza hexagonal, parcialmente roscados (Hexagon head bolts)"
+  },
+  "DIN 933": {
+   "facetas": {
+    "accionamiento": "HEX",
+    "rosca": "COMPLETA"
+   },
+   "cita": "DIN 933: tornillos de cabeza hexagonal de rosca completa (Sechskantschrauben mit Gewinde bis Kopf)"
+  },
+  "ISO 4017": {
+   "facetas": {
+    "accionamiento": "HEX",
+    "rosca": "COMPLETA"
+   },
+   "cita": "ISO 4017: tornillos de cabeza hexagonal, totalmente roscados (Hexagon head screws)"
+  },
+  "DIN 912": {
+   "facetas": {
+    "accionamiento": "ALLEN"
+   },
+   "cita": "DIN 912: tornillos de cabeza cilindrica con hexagono interior (Zylinderschrauben mit Innensechskant)"
+  },
+  "ISO 4762": {
+   "facetas": {
+    "accionamiento": "ALLEN"
+   },
+   "cita": "ISO 4762: tornillos de cabeza cilindrica con hexagono interior (Hexagon socket head cap screws)"
+  },
+  "DIN 934": {
+   "facetas": {
+    "accionamiento": "HEX",
+    "bloqueo": false
+   },
+   "cita": "DIN 934: tuercas hexagonales, sin elemento de bloqueo (Sechskantmuttern)"
+  },
+  "ISO 4032": {
+   "facetas": {
+    "accionamiento": "HEX",
+    "bloqueo": false
+   },
+   "cita": "ISO 4032: tuercas hexagonales normales, sin elemento de bloqueo (Hexagon regular nuts, style 1)"
+  },
+  "DIN 985": {
+   "facetas": {
+    "accionamiento": "HEX",
+    "bloqueo": true
+   },
+   "cita": "DIN 985: tuercas hexagonales autoblocantes con inserto no metalico (Sechskantmuttern mit Klemmteil)"
+  },
+  "ISO 10511": {
+   "facetas": {
+    "accionamiento": "HEX",
+    "bloqueo": true
+   },
+   "cita": "ISO 10511: tuercas hexagonales bajas autoblocantes con inserto no metalico (Prevailing torque type hexagon thin nuts)"
+  },
+  "ISO 7040": {
+   "facetas": {
+    "accionamiento": "HEX",
+    "bloqueo": true
+   },
+   "cita": "ISO 7040: tuercas hexagonales autoblocantes con inserto no metalico (Prevailing torque type hexagon nuts)"
+  }
+ },
+ "fuente": {
+  "tipo": "NORMA_TECNICA",
+  "referencia": "Designación y título de cada norma"
+ }
+}

@@ -1,0 +1,457 @@
+{
+ "descripcion": "Calidades. «grupo»: grupo de equivalencia del cliente (reglas §5, G1-G14); sin grupo = calidad externa conocida (solo se reconoce marcada, p. ej. GR B7, o escrita en el campo calidad). «sin_marca»: patron con el que se reconoce sin marca (GR, CLASE...). La familia fija el material, cuando se deduce (I01.02.b) y con que tipos de componente es incompatible (V02.02).",
+ "marcas": [
+  "GRADE",
+  "GRADO",
+  "GR",
+  "CLASE",
+  "CLASS",
+  "CL",
+  "CALIDAD",
+  "QUALITY"
+ ],
+ "gr_ambiguos": [
+  "2",
+  "5",
+  "8"
+ ],
+ "formatos_sin_marca": [
+  {
+   "patron": "(?P<n>\\d{2,3})\\s?HV",
+   "valor": "{n}HV",
+   "familia": "DUREZA_HV",
+   "patron_familia": "\\S*HV"
+  }
+ ],
+ "incidencia_por_tipo": {
+  "TORNILLO": {
+   "codigo": "INC_TORNILLO_CLASE_TUERCA",
+   "detalle": "{nombre} con calidad {calidad}"
+  },
+  "ESPARRAGO": {
+   "codigo": "INC_TORNILLO_CLASE_TUERCA",
+   "detalle": "{nombre} con calidad {calidad}"
+  },
+  "VARILLA ROSCADA": {
+   "codigo": "INC_TORNILLO_CLASE_TUERCA",
+   "detalle": "{nombre} con calidad {calidad}"
+  },
+  "TUERCA": {
+   "codigo": "INC_TUERCA_CLASE_TORNILLO",
+   "detalle": "tuerca con clase de tornillo {calidad}"
+  },
+  "ARANDELA": {
+   "codigo": "INC_ARANDELA_CALIDAD",
+   "detalle": "arandela con calidad {calidad}: {motivo}"
+  }
+ },
+ "familias": {
+  "INOX_ISO_3506": {
+   "descripcion": "Clases de acero inoxidable ISO 3506",
+   "material": "INOX",
+   "deduce_material": "siempre",
+   "cita_material": "ISO 3506: clases de acero inoxidable",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ISO 3506"
+   },
+   "incompatible_con": {}
+  },
+  "INOX_AISI": {
+   "descripcion": "Designaciones AISI 304 / 316 (18-8)",
+   "material": "INOX",
+   "deduce_material": "siempre",
+   "cita_material": "AISI 304/316 (18-8): aceros inoxidables austeniticos",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ISO 3506 y designación AISI"
+   },
+   "incompatible_con": {}
+  },
+  "CLASE_TORNILLO_ISO_898": {
+   "descripcion": "Clases de tornillo ISO 898-1",
+   "material": "AC",
+   "deduce_material": "siempre",
+   "cita_material": "ISO 898-1/-2: clases de acero no inoxidable",
+   "fuente": {
+    "tipo": "MIXTA",
+    "referencia": "ISO 898 + definición de AC"
+   },
+   "incompatible_con": {
+    "TUERCA": {
+     "motivo": "clase de tornillo",
+     "evidencia": "ISO 898-2: las tuercas se definen por clase 04, 05, 5, 6, 8, 10 o 12; el formato x.y es de tornillo"
+    },
+    "ARANDELA": {
+     "motivo": "clase de tornillo (ISO 898-1 / SAE J429)",
+     "evidencia": "las arandelas se definen por dureza (HV) o por material"
+    }
+   }
+  },
+  "GRADO_SAE_J429": {
+   "descripcion": "Grados SAE J429",
+   "material": "AC",
+   "deduce_material": "siempre",
+   "cita_material": "SAE J429: grados de acero al carbono o aleado",
+   "fuente": {
+    "tipo": "MIXTA",
+    "referencia": "SAE J429 + definición de AC"
+   },
+   "incompatible_con": {
+    "ARANDELA": {
+     "motivo": "clase de tornillo (ISO 898-1 / SAE J429)",
+     "evidencia": "las arandelas se definen por dureza (HV) o por material"
+    }
+   }
+  },
+  "CLASE_TUERCA": {
+   "descripcion": "Clases de tuerca 8 y 10 (solo tuercas)",
+   "material": "AC",
+   "deduce_material": {
+    "tipos": [
+     "TUERCA"
+    ]
+   },
+   "cita_material": "ISO 898-1/-2: clases de acero no inoxidable",
+   "fuente": {
+    "tipo": "MIXTA",
+    "referencia": "Reglas de tornillería §5 (8 y 10 solo en tuercas) + ISO 898-2"
+   },
+   "incompatible_con": {
+    "TORNILLO": {
+     "motivo": "clase de tuerca",
+     "evidencia": "reglas §5 (cliente): 8 y 10 solo aplican a tuercas"
+    },
+    "ESPARRAGO": {
+     "motivo": "clase de tuerca",
+     "evidencia": "reglas §5 (cliente): 8 y 10 solo aplican a tuercas"
+    },
+    "VARILLA ROSCADA": {
+     "motivo": "clase de tuerca",
+     "evidencia": "reglas §5 (cliente): 8 y 10 solo aplican a tuercas"
+    },
+    "ARANDELA": {
+     "motivo": "clase de tuerca (reglas de tornillería §5)",
+     "evidencia": "las arandelas se definen por dureza (HV) o por material"
+    }
+   }
+  },
+  "DUREZA_HV": {
+   "descripcion": "Durezas Vickers de arandela (grupos del cliente G10–G14)",
+   "material": null,
+   "deduce_material": null,
+   "cita_material": "",
+   "fuente": {
+    "tipo": "MIXTA",
+    "referencia": "Reglas de tornillería §4 + ISO 7089 (200HV y 300HV), ISO 7091/7093-2/7094 (100HV), DIN 125/9021 (140HV)"
+   },
+   "incompatible_con": {
+    "TORNILLO": {
+     "motivo": "dureza de arandela",
+     "evidencia": "ISO 7089: la dureza HV es la clase de las arandelas"
+    },
+    "ESPARRAGO": {
+     "motivo": "dureza de arandela",
+     "evidencia": "ISO 7089: la dureza HV es la clase de las arandelas"
+    },
+    "VARILLA ROSCADA": {
+     "motivo": "dureza de arandela",
+     "evidencia": "ISO 7089: la dureza HV es la clase de las arandelas"
+    }
+   }
+  },
+  "ASTM_A193_ACERO": {
+   "descripcion": "Grados ASTM A193 de acero aleado (B7, B7M)",
+   "material": "AC",
+   "deduce_material": {
+    "norma": "ASTM A193"
+   },
+   "cita_material": "ASTM A193 B7 / B7M: acero aleado Cr-Mo",
+   "fuente": {
+    "tipo": "MIXTA",
+    "referencia": "ASTM A193 + definición de AC"
+   },
+   "incompatible_con": {
+    "ARANDELA": {
+     "motivo": "grado de espárrago (ASTM A193)",
+     "evidencia": "las arandelas se definen por dureza (HV) o por material"
+    },
+    "TUERCA": {
+     "motivo": "grado de pernería (ASTM A193 / A320)",
+     "evidencia": "ASTM A193 y A320 especifican espárragos y tornillos; las tuercas se especifican por ASTM A194"
+    }
+   }
+  },
+  "ASTM_A194_ACERO": {
+   "descripcion": "Grados ASTM A194 de acero al carbono o aleado (2H, 2HM, 7; el 4 se retiró)",
+   "material": "AC",
+   "deduce_material": {
+    "norma": "ASTM A194"
+   },
+   "cita_material": "ASTM A194 2H / 2HM / 7: acero al carbono o aleado templado y revenido",
+   "fuente": {
+    "tipo": "MIXTA",
+    "referencia": "ASTM A194 + definición de AC"
+   },
+   "incompatible_con": {
+    "ARANDELA": {
+     "motivo": "grado de tuerca (ASTM A194)",
+     "evidencia": "las arandelas se definen por dureza (HV) o por material"
+    },
+    "TORNILLO": {
+     "motivo": "grado de tuerca (ASTM A194)",
+     "evidencia": "ASTM A194 especifica tuercas; espárragos y tornillos se especifican por ASTM A193 o A320"
+    },
+    "ESPARRAGO": {
+     "motivo": "grado de tuerca (ASTM A194)",
+     "evidencia": "ASTM A194 especifica tuercas; espárragos y tornillos se especifican por ASTM A193 o A320"
+    },
+    "VARILLA ROSCADA": {
+     "motivo": "grado de tuerca (ASTM A194)",
+     "evidencia": "ASTM A194 especifica tuercas; espárragos y tornillos se especifican por ASTM A193 o A320"
+    }
+   }
+  },
+  "ASTM_A193_INOX": {
+   "descripcion": "Grados ASTM A193 de acero inoxidable",
+   "material": "INOX",
+   "deduce_material": null,
+   "cita_material": "ASTM A193 B8 / B8M: inoxidable 304 / 316",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ASTM A193"
+   },
+   "incompatible_con": {
+    "ARANDELA": {
+     "motivo": "grado de espárrago (ASTM A193)",
+     "evidencia": "las arandelas se definen por dureza (HV) o por material"
+    },
+    "TUERCA": {
+     "motivo": "grado de pernería (ASTM A193 / A320)",
+     "evidencia": "ASTM A193 y A320 especifican espárragos y tornillos; las tuercas se especifican por ASTM A194"
+    }
+   }
+  },
+  "ASTM_A194_INOX": {
+   "descripcion": "Grados ASTM A194 de acero inoxidable (8, 8M)",
+   "material": "INOX",
+   "deduce_material": null,
+   "cita_material": "ASTM A194 8 / 8M: tuercas de inoxidable 304 / 316",
+   "fuente": {
+    "tipo": "NORMA_TECNICA",
+    "referencia": "ASTM A194"
+   },
+   "incompatible_con": {
+    "TORNILLO": {
+     "motivo": "grado de tuerca (ASTM A194)",
+     "evidencia": "ASTM A194 especifica tuercas; espárragos y tornillos se especifican por ASTM A193 o A320"
+    },
+    "ESPARRAGO": {
+     "motivo": "grado de tuerca (ASTM A194)",
+     "evidencia": "ASTM A194 especifica tuercas; espárragos y tornillos se especifican por ASTM A193 o A320"
+    },
+    "VARILLA ROSCADA": {
+     "motivo": "grado de tuerca (ASTM A194)",
+     "evidencia": "ASTM A194 especifica tuercas; espárragos y tornillos se especifican por ASTM A193 o A320"
+    },
+    "ARANDELA": {
+     "motivo": "grado de pernería o de tuerca (ASTM)",
+     "evidencia": "las arandelas se definen por dureza (HV) o por material"
+    }
+   }
+  },
+  "ASTM_A320_ACERO": {
+   "descripcion": "Grados ASTM A320 de acero aleado para baja temperatura (L7, L7M)",
+   "material": "AC",
+   "deduce_material": null,
+   "cita_material": "ASTM A320 L7 / L7M: acero aleado para baja temperatura",
+   "fuente": {
+    "tipo": "MIXTA",
+    "referencia": "ASTM A320 + definición de AC"
+   },
+   "incompatible_con": {
+    "TUERCA": {
+     "motivo": "grado de pernería (ASTM A193 / A320)",
+     "evidencia": "ASTM A193 y A320 especifican espárragos y tornillos; las tuercas se especifican por ASTM A194"
+    },
+    "ARANDELA": {
+     "motivo": "grado de pernería o de tuerca (ASTM)",
+     "evidencia": "las arandelas se definen por dureza (HV) o por material"
+    }
+   }
+  }
+ },
+ "calidades": [
+  {
+   "valor": "A2",
+   "grupo": "G1",
+   "familia": "INOX_ISO_3506",
+   "sin_marca": "A2"
+  },
+  {
+   "valor": "A2-70",
+   "grupo": "G1",
+   "familia": "INOX_ISO_3506",
+   "sin_marca": "A2-70"
+  },
+  {
+   "valor": "18-8",
+   "grupo": "G1",
+   "familia": "INOX_AISI",
+   "sin_marca": "18-8"
+  },
+  {
+   "valor": "304",
+   "grupo": "G1",
+   "familia": "INOX_AISI",
+   "sin_marca": "(?:AISI\\s*|SS\\s*)?304"
+  },
+  {
+   "valor": "A2-80",
+   "grupo": "G2",
+   "familia": "INOX_ISO_3506",
+   "sin_marca": "A2-80"
+  },
+  {
+   "valor": "A4",
+   "grupo": "G3",
+   "familia": "INOX_ISO_3506",
+   "sin_marca": "A4"
+  },
+  {
+   "valor": "A4-70",
+   "grupo": "G3",
+   "familia": "INOX_ISO_3506",
+   "sin_marca": "A4-70"
+  },
+  {
+   "valor": "316",
+   "grupo": "G3",
+   "familia": "INOX_AISI",
+   "sin_marca": "(?:AISI\\s*|SS\\s*)?316"
+  },
+  {
+   "valor": "A4-80",
+   "grupo": "G4",
+   "familia": "INOX_ISO_3506",
+   "sin_marca": "A4-80"
+  },
+  {
+   "valor": "8.8",
+   "grupo": "G5",
+   "familia": "CLASE_TORNILLO_ISO_898",
+   "sin_marca": "8\\.8"
+  },
+  {
+   "valor": "GRADE 5",
+   "grupo": "G5",
+   "familia": "GRADO_SAE_J429"
+  },
+  {
+   "valor": "GRADO 5",
+   "grupo": "G5",
+   "familia": "GRADO_SAE_J429"
+  },
+  {
+   "valor": "10.9",
+   "grupo": "G6",
+   "familia": "CLASE_TORNILLO_ISO_898",
+   "sin_marca": "10\\.9"
+  },
+  {
+   "valor": "GRADE 8",
+   "grupo": "G6",
+   "familia": "GRADO_SAE_J429"
+  },
+  {
+   "valor": "GRADO 8",
+   "grupo": "G6",
+   "familia": "GRADO_SAE_J429"
+  },
+  {
+   "valor": "12.9",
+   "grupo": "G7",
+   "familia": "CLASE_TORNILLO_ISO_898",
+   "sin_marca": "12\\.9"
+  },
+  {
+   "valor": "8",
+   "grupo": "G8",
+   "familia": "CLASE_TUERCA"
+  },
+  {
+   "valor": "10",
+   "grupo": "G9",
+   "familia": "CLASE_TUERCA"
+  },
+  {
+   "valor": "100HV",
+   "grupo": "G10",
+   "familia": "DUREZA_HV"
+  },
+  {
+   "valor": "140HV",
+   "grupo": "G11",
+   "familia": "DUREZA_HV"
+  },
+  {
+   "valor": "160HV",
+   "grupo": "G12",
+   "familia": "DUREZA_HV"
+  },
+  {
+   "valor": "200HV",
+   "grupo": "G13",
+   "familia": "DUREZA_HV"
+  },
+  {
+   "valor": "300HV",
+   "grupo": "G14",
+   "familia": "DUREZA_HV"
+  },
+  {
+   "valor": "B7",
+   "grupo": null,
+   "familia": "ASTM_A193_ACERO"
+  },
+  {
+   "valor": "B7M",
+   "grupo": null,
+   "familia": "ASTM_A193_ACERO",
+   "deduce_material": null
+  },
+  {
+   "valor": "L7",
+   "grupo": null,
+   "familia": "ASTM_A320_ACERO",
+   "deduce_material": null
+  },
+  {
+   "valor": "2H",
+   "grupo": null,
+   "familia": "ASTM_A194_ACERO"
+  },
+  {
+   "valor": "2HM",
+   "grupo": null,
+   "familia": "ASTM_A194_ACERO",
+   "deduce_material": null
+  },
+  {
+   "valor": "B8",
+   "grupo": null,
+   "familia": "ASTM_A193_INOX"
+  },
+  {
+   "valor": "B8M",
+   "grupo": null,
+   "familia": "ASTM_A193_INOX"
+  },
+  {
+   "valor": "8M",
+   "grupo": null,
+   "familia": "ASTM_A194_INOX",
+   "deduce_material": null
+  }
+ ]
+}

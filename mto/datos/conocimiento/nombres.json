@@ -1,0 +1,72 @@
+{
+ "descripcion": "Tipos de componente (N01.01.a). Patrones: expresiones regulares sobre el texto en mayusculas sin acentos. El orden de las entradas fija el de los principales.",
+ "entradas": [
+  {
+   "valor": "TORNILLO",
+   "patrones": [
+    "SCREWS?",
+    "BOLTS?",
+    "TORNILLOS?"
+   ],
+   "principal": true,
+   "lleva_longitud": true,
+   "fuente": {
+    "tipo": "CLIENTE",
+    "referencia": "Reglas de tornillería §3"
+   }
+  },
+  {
+   "valor": "ESPARRAGO",
+   "patrones": [
+    "STUDS?\\s+BOLTS?",
+    "STUDS?",
+    "ESPARRAGOS?"
+   ],
+   "principal": true,
+   "lleva_longitud": true,
+   "fuente": {
+    "tipo": "CLIENTE",
+    "referencia": "Reglas de tornillería §3"
+   }
+  },
+  {
+   "valor": "VARILLA ROSCADA",
+   "patrones": [
+    "THREADED\\s+RODS?",
+    "VARILLAS?\\s+ROSCADAS?"
+   ],
+   "principal": true,
+   "lleva_longitud": true,
+   "fuente": {
+    "tipo": "CLIENTE",
+    "referencia": "Reglas de tornillería §3"
+   }
+  },
+  {
+   "valor": "TUERCA",
+   "patrones": [
+    "NUTS?",
+    "TUERCAS?"
+   ],
+   "principal": false,
+   "lleva_longitud": false,
+   "fuente": {
+    "tipo": "CLIENTE",
+    "referencia": "Reglas de tornillería §3"
+   }
+  },
+  {
+   "valor": "ARANDELA",
+   "patrones": [
+    "WASHERS?",
+    "ARANDELAS?"
+   ],
+   "principal": false,
+   "lleva_longitud": false,
+   "fuente": {
+    "tipo": "CLIENTE",
+    "referencia": "Reglas de tornillería §3"
+   }
+  }
+ ]
+}

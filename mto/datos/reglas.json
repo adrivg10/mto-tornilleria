@@ -1,0 +1,2986 @@
+{
+ "descripcion": "Registro unico de reglas: estructura (bloques, reglas principales y variantes) y una ficha por caso, codigo de incidencia o hipotesis con su texto tecnico, fuente, nivel de evidencia, catalogos que usa y redaccion para compras. El motor, la pestaña Reglas, los catalogos y las descargas se generan desde aqui.",
+ "bloques": [
+  {
+   "id": "01",
+   "titulo": "Principios generales",
+   "descripcion": "Qué está permitido y qué información debe preservarse.",
+   "principales": [
+    "P01",
+    "P02",
+    "P03"
+   ]
+  },
+  {
+   "id": "02",
+   "titulo": "Identificación de componentes",
+   "descripcion": "Qué elementos contiene cada fila del MTO.",
+   "principales": [
+    "S01"
+   ]
+  },
+  {
+   "id": "03",
+   "titulo": "Extracción y asociación",
+   "descripcion": "Qué información contiene el MTO y a qué componente pertenece.",
+   "principales": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05"
+   ]
+  },
+  {
+   "id": "04",
+   "titulo": "Normalización",
+   "descripcion": "Cómo se transforma al vocabulario común.",
+   "principales": [
+    "N01",
+    "N02",
+    "N03"
+   ]
+  },
+  {
+   "id": "05",
+   "titulo": "Inferencia y cálculo",
+   "descripcion": "Qué información adicional puede determinarse.",
+   "principales": [
+    "I01",
+    "I02",
+    "I03"
+   ]
+  },
+  {
+   "id": "06",
+   "titulo": "Validación",
+   "descripcion": "Si la especificación es completa y técnicamente coherente.",
+   "principales": [
+    "V01",
+    "V02",
+    "V03"
+   ]
+  },
+  {
+   "id": "07",
+   "titulo": "Resolución y trazabilidad",
+   "descripcion": "Qué estado obtiene cada componente y por qué.",
+   "principales": [
+    "D01",
+    "D02",
+    "D03"
+   ]
+  },
+  {
+   "id": "08",
+   "titulo": "Revisión humana y exportación",
+   "descripcion": "Cómo se corrigen las excepciones y se prepara la RFQ.",
+   "principales": [
+    "H01",
+    "H02",
+    "H03",
+    "H04"
+   ]
+  }
+ ],
+ "principales": {
+  "P01": "Preservación de la información original",
+  "P02": "Resolución basada en evidencia y autorización",
+  "P03": "Tratamiento de incertidumbres y contradicciones",
+  "S01": "Identificación y descomposición de componentes",
+  "E01": "Extracción basada en evidencia",
+  "E02": "Interpretación semántica de las fuentes",
+  "E03": "Asociación de evidencias a componentes",
+  "E04": "Integridad y consistencia de extracción",
+  "E05": "Determinación del alcance de atributos",
+  "N01": "Normalización de valores",
+  "N02": "Normalización de normas",
+  "N03": "Clasificación de calidad",
+  "I01": "Inferencia de atributos",
+  "I02": "Extrapolación entre componentes",
+  "I03": "Multiplicidades y cantidades",
+  "V01": "Completitud y aplicabilidad",
+  "V02": "Coherencia técnica",
+  "V03": "Equivalencias normativas",
+  "D01": "Resolución del componente",
+  "D02": "Clasificación de incidencias",
+  "D03": "Trazabilidad de información y decisiones",
+  "H01": "Reprocesamiento de correcciones humanas",
+  "H02": "Preservación de decisiones humanas",
+  "H03": "Confirmaciones, excepciones y feedback",
+  "H04": "Exportación y agrupación"
+ },
+ "relacionadas": {
+  "D01.03": [
+   "H04"
+  ],
+  "V02.04": [
+   "D03"
+  ],
+  "V01.01": [
+   "D01"
+  ],
+  "D02.01": [
+   "D01"
+  ]
+ },
+ "variantes": {
+  "P01.01": {
+   "titulo": "No se modifican atributos para resolver una incompatibilidad",
+   "definicion": "Cuando dos datos chocan, el sistema conserva ambos y no cambia ninguno para que encajen.",
+   "condiciones": "Incompatibilidad entre valores, o cambio de norma por normalización.",
+   "consecuencia": "Conservar los valores; la incompatibilidad se señala.",
+   "casos": [
+    "P01.01.a",
+    "P01.01.b"
+   ]
+  },
+  "P01.02": {
+   "titulo": "La tabla del cliente no se corrige",
+   "definicion": "Una correspondencia errónea de la tabla del cliente no autoriza al sistema a sustituirla.",
+   "condiciones": "Equivalencia de la tabla del cliente objetivamente incorrecta.",
+   "consecuencia": "Conservar la correspondencia y señalar el problema.",
+   "casos": [
+    "P01.02"
+   ]
+  },
+  "P02.01": {
+   "titulo": "Nada se completa por probabilidad",
+   "definicion": "Un atributo que el MTO no escribe solo se completa con evidencia o conocimiento autorizado; lo que las reglas no deciden va a revisión.",
+   "condiciones": "Atributo ausente o caso no contemplado por ninguna regla.",
+   "consecuencia": "No rellenar con el valor más probable; enviar a revisión.",
+   "casos": [
+    "P02.01.a",
+    "P02.01.b"
+   ]
+  },
+  "P03.01": {
+   "titulo": "Se señala, no se corrige",
+   "definicion": "Una contradicción entre datos del MTO se señala; el sistema no elige cuál es el correcto.",
+   "condiciones": "Contradicción demostrada.",
+   "consecuencia": "Registrar la incoherencia y enviar a revisión.",
+   "casos": [
+    "P03.01"
+   ]
+  },
+  "S01.01": {
+   "titulo": "Una línea por cada componente mencionado",
+   "definicion": "Cada tipo de componente de la fila es una línea de compra; solo existen los componentes que la fila menciona explícitamente.",
+   "condiciones": "Fila con uno o varios componentes.",
+   "consecuencia": "Generar una línea por componente mencionado; ninguna más.",
+   "casos": [
+    "S01.01.a",
+    "S01.01.b",
+    "S01.01.c"
+   ]
+  },
+  "S01.02": {
+   "titulo": "Sets con varios principales",
+   "definicion": "Un set con dos o más tornillos, espárragos o varillas se divide en subsets: cada principal con los secundarios que le siguen.",
+   "condiciones": "Dos o más principales en la fila.",
+   "consecuencia": "Trabajar por subset; si el reparto es ambiguo, todo el set va a revisión.",
+   "casos": [
+    "S01.02"
+   ]
+  },
+  "S01.03": {
+   "titulo": "Fila que no se puede separar",
+   "definicion": "Si la descripción no permite separar con seguridad los componentes, no se adivina.",
+   "condiciones": "Segmentación no fiable.",
+   "consecuencia": "Enviar la fila a revisión.",
+   "casos": [
+    "S01.03"
+   ]
+  },
+  "E01.01": {
+   "titulo": "Extracción de la medida",
+   "definicion": "La medida se extrae tal como está escrita, métrica o en pulgadas, sin convertir.",
+   "condiciones": "Medida identificable en la fila.",
+   "consecuencia": "Registrar la medida y su sistema.",
+   "casos": [
+    "E01.01",
+    "E01.01.b"
+   ]
+  },
+  "E01.02": {
+   "titulo": "Extracción de la calidad",
+   "definicion": "Solo se extrae una calidad cuando se sabe que el valor es una calidad: del catálogo o marcada explícitamente (GR, GRADE, CLASE).",
+   "condiciones": "Valor de calidad en la fila.",
+   "consecuencia": "Extraer la calidad; ante la duda (p. ej. «GR 5»), no extraer.",
+   "casos": [
+    "E01.02.a",
+    "E01.02.b",
+    "E01.02.c",
+    "E01.02.d"
+   ]
+  },
+  "E01.03": {
+   "titulo": "Extracción de la norma",
+   "definicion": "Las normas se reconocen en sus formatos esperables (DIN, DIN EN, ISO, ASME, ASTM, MSS SP).",
+   "condiciones": "Norma escrita en la descripción o en una columna.",
+   "consecuencia": "Extraer la norma en formato canónico.",
+   "casos": [
+    "E01.03"
+   ]
+  },
+  "E01.04": {
+   "titulo": "Descriptores de forma",
+   "definicion": "Los descriptores de forma (hexagonal, Allen…) se conservan como evidencia sin cambiar el nombre; las expresiones compuestas se reconocen antes que sus palabras sueltas.",
+   "condiciones": "Descriptor en la fila.",
+   "consecuencia": "Guardarlo en la traza.",
+   "casos": [
+    "E01.04.a",
+    "E01.04.b"
+   ]
+  },
+  "E02.01": {
+   "titulo": "Las columnas se leen por su contenido",
+   "definicion": "El atributo de una columna se identifica por lo que contiene, no por su encabezado: la columna MATERIAL suele traer calidades o normas.",
+   "condiciones": "Dato en una columna del MTO.",
+   "consecuencia": "Identificar el atributo real.",
+   "casos": [
+    "E02.01.a",
+    "E02.01.b"
+   ]
+  },
+  "E03.01": {
+   "titulo": "Columnas de una pieza suelta",
+   "definicion": "En una fila de un solo componente, las columnas son de ese componente.",
+   "condiciones": "Fila de un solo componente.",
+   "consecuencia": "Asignar el contenido de las columnas.",
+   "casos": [
+    "E03.01"
+   ]
+  },
+  "E03.02": {
+   "titulo": "Columnas en un set",
+   "definicion": "En un set, los datos de columna se asignan al componente al que pertenecen: por norma cuando la columna trae varios grupos, y al principal cuando el dato está aislado (según hipótesis).",
+   "condiciones": "Fila de set con datos en las columnas MATERIAL o MEDIDA.",
+   "consecuencia": "Asignar al componente; sin destinatario único, no asignar y enviar a revisión.",
+   "casos": [
+    "E03.02.a",
+    "E03.02.b",
+    "E03.02.c",
+    "E03.02.d"
+   ]
+  },
+  "E03.03": {
+   "titulo": "Calidad de los secundarios",
+   "definicion": "La calidad de un componente secundario solo procede de su propio fragmento de la descripción.",
+   "condiciones": "Componente no principal.",
+   "consecuencia": "Si su fragmento no la trae, falta la calidad.",
+   "casos": [
+    "E03.03"
+   ]
+  },
+  "E04.01": {
+   "titulo": "Descripción y columna deben coincidir",
+   "definicion": "Si la descripción y la columna dan el mismo atributo para el mismo componente, deben coincidir.",
+   "condiciones": "Atributo presente en ambas fuentes.",
+   "consecuencia": "Si coinciden, queda confirmado; si no, la línea va a revisión sin corregir nada.",
+   "casos": [
+    "E04.01"
+   ]
+  },
+  "E04.02": {
+   "titulo": "Verificación de la segmentación del LLM",
+   "definicion": "Lo que propone el LLM se verifica: cada fragmento es literal de la fila, ningún corte parte un valor y no queda texto técnico fuera.",
+   "condiciones": "Fila segmentada con ayuda del LLM.",
+   "consecuencia": "Si falla la verificación, la fila va a revisión.",
+   "casos": [
+    "E04.02.a",
+    "E04.02.b",
+    "E04.02.c"
+   ]
+  },
+  "E05.01": {
+   "titulo": "Alcance del acabado",
+   "definicion": "Un acabado se asigna al componente al que va unido, o a todos cuando la fila lo dice («todos», «all»); si su alcance es dudoso, no se asigna.",
+   "condiciones": "Acabado mencionado en un set.",
+   "consecuencia": "Asignar según su alcance; alcance dudoso → revisión de los componentes afectados.",
+   "casos": [
+    "E05.01.a",
+    "E05.01.b",
+    "E05.01.c",
+    "E05.01.d"
+   ]
+  },
+  "E05.02": {
+   "titulo": "Calidad al final de un set",
+   "definicion": "Una calidad al final de la descripción de un set tiene alcance ambiguo.",
+   "condiciones": "Calidad final en un set.",
+   "consecuencia": "No asignarla a ningún componente; todos van a revisión.",
+   "casos": [
+    "E05.02"
+   ]
+  },
+  "E05.03": {
+   "titulo": "Modificadores y fragmentos finales",
+   "definicion": "Un modificador pegado al último componente o un fragmento final no reconocido no permiten saber a quién se refieren.",
+   "condiciones": "Modificador sin coma o texto final desconocido.",
+   "consecuencia": "No adivinar; el set va a revisión.",
+   "casos": [
+    "E05.03.a",
+    "E05.03.b"
+   ]
+  },
+  "N01.01": {
+   "titulo": "Normalización de nombres",
+   "definicion": "El nombre se lleva al tipo genérico de la tabla del cliente; los subtipos los define la norma.",
+   "condiciones": "Nombre reconocido.",
+   "consecuencia": "Asignar TORNILLO, TUERCA, ARANDELA, VARILLA ROSCADA o ESPARRAGO.",
+   "casos": [
+    "N01.01.a",
+    "N01.01.b"
+   ]
+  },
+  "N01.02": {
+   "titulo": "Normalización de materiales",
+   "definicion": "El material escrito se lleva a su valor normalizado (ACERO, STEEL → AC; INOXIDABLE → INOX).",
+   "condiciones": "Material escrito en el MTO.",
+   "consecuencia": "Asignar el material normalizado.",
+   "casos": [
+    "N01.02.a"
+   ]
+  },
+  "N01.03": {
+   "titulo": "Normalización de acabados",
+   "definicion": "El acabado escrito se lleva a su valor normalizado; si no se menciona, queda en blanco.",
+   "condiciones": "Acabado escrito o ausente.",
+   "consecuencia": "Asignar el acabado normalizado o dejarlo en blanco.",
+   "casos": [
+    "N01.03"
+   ]
+  },
+  "N02.01": {
+   "titulo": "Tabla de normalización del cliente",
+   "definicion": "Las normas DIN se llevan a su equivalente ISO/EN según la tabla del cliente; una DIN que no está en la tabla se conserva.",
+   "condiciones": "Norma identificada.",
+   "consecuencia": "Aplicar la correspondencia o conservar la norma.",
+   "casos": [
+    "N02.01.a",
+    "N02.01.b",
+    "N02.01.c"
+   ]
+  },
+  "N02.02": {
+   "titulo": "Norma original y normalizada",
+   "definicion": "La norma escrita se extrae y se normaliza, y se conservan las dos.",
+   "condiciones": "Norma escrita.",
+   "consecuencia": "Guardar la norma original y la normalizada.",
+   "casos": [
+    "N02.02.a",
+    "N02.02.b"
+   ]
+  },
+  "N03.01": {
+   "titulo": "Catálogo de calidades",
+   "definicion": "Las calidades válidas son las del catálogo del cliente; la calidad escrita no se sustituye por otra de su grupo.",
+   "condiciones": "Calidad identificada.",
+   "consecuencia": "Validar la calidad y conservar su valor real.",
+   "casos": [
+    "N03.01.a",
+    "N03.01.b",
+    "N03.01.c"
+   ]
+  },
+  "N03.02": {
+   "titulo": "Grupos de calidad",
+   "definicion": "Cada calidad se clasifica en su grupo (G1–G14); las calidades externas van al grupo GR, que no implica equivalencia.",
+   "condiciones": "Calidad identificada.",
+   "consecuencia": "Asignar el grupo.",
+   "casos": [
+    "N03.02.a",
+    "N03.02.b"
+   ]
+  },
+  "I01.01": {
+   "titulo": "Inferencia del nombre",
+   "definicion": "Si falta el nombre y la norma contempla un único tipo de componente, se deduce de ella.",
+   "condiciones": "Nombre ausente y norma identificada.",
+   "consecuencia": "Deducir el nombre si es único; si la norma admite varios, revisión.",
+   "casos": [
+    "I01.01.a",
+    "I01.01.b"
+   ]
+  },
+  "I01.02": {
+   "titulo": "Inferencia del material",
+   "definicion": "El material puede determinarse cuando la calidad o la norma del componente lo identifican de forma unívoca mediante conocimiento técnico autorizado.",
+   "condiciones": "Material ausente; calidad o norma identificadas (ver catálogos de material por calidad y por norma).",
+   "consecuencia": "Completar el material; sin correspondencia unívoca, revisión.",
+   "casos": [
+    "I01.02.a",
+    "I01.02.b",
+    "I01.02.c"
+   ]
+  },
+  "I01.03": {
+   "titulo": "Inferencia de la norma",
+   "definicion": "Las características disponibles deben identificar una única norma técnicamente válida.",
+   "condiciones": "Norma ausente.",
+   "consecuencia": "Norma identificada → completar; varias posibles o evidencia insuficiente → revisión.",
+   "casos": [
+    "I01.03.a",
+    "I01.03.b",
+    "I01.03.c",
+    "I01.03.d"
+   ]
+  },
+  "I01.04": {
+   "titulo": "Unidad de longitud",
+   "definicion": "La unidad ausente de una longitud puede determinarse mediante convenciones dimensionales autorizadas (hipótesis HYP02 y HYP04).",
+   "condiciones": "Longitud escrita sin unidad.",
+   "consecuencia": "Asignar la unidad si el sistema autoriza la hipótesis; si no, o si hay duda, revisión.",
+   "casos": [
+    "I01.04.a",
+    "I01.04.b",
+    "I01.04.c"
+   ]
+  },
+  "I01.05": {
+   "titulo": "Límites de la inferencia",
+   "definicion": "Hay atributos que no se deducen de otros: la norma no da la calidad, la calidad no da la norma, el acabado no da el material, y nada se deduce por aproximación.",
+   "condiciones": "Atributo ausente.",
+   "consecuencia": "No deducirlo; la línea va a revisión.",
+   "casos": [
+    "I01.05.a",
+    "I01.05.b",
+    "I01.05.c",
+    "I01.05.d"
+   ]
+  },
+  "I01.06": {
+   "titulo": "Evidencia válida para inferir",
+   "definicion": "Una calidad implicada en una incoherencia no sirve para deducir el material.",
+   "condiciones": "Calidad con incoherencia.",
+   "consecuencia": "Dejar el material vacío y mantener la incoherencia.",
+   "casos": [
+    "I01.06"
+   ]
+  },
+  "I02.01": {
+   "titulo": "Medida común del set",
+   "definicion": "La medida es el único atributo que se extrapola: cuando un set trae una única medida, sin contradicciones, se comparte con el resto.",
+   "condiciones": "Componente sin medida en un set con medida única.",
+   "consecuencia": "Extrapolar la medida.",
+   "casos": [
+    "I02.01.a",
+    "I02.01.b"
+   ]
+  },
+  "I02.02": {
+   "titulo": "Atributos propios de cada componente",
+   "definicion": "Material, calidad, norma y acabado son de cada componente y no se heredan de los demás.",
+   "condiciones": "Set con varios componentes.",
+   "consecuencia": "No extrapolar esos atributos.",
+   "casos": [
+    "I02.02.a",
+    "I02.02.b",
+    "I02.02.c",
+    "I02.02.d"
+   ]
+  },
+  "I03.01": {
+   "titulo": "Multiplicidad por set",
+   "definicion": "Las unidades de cada componente por set salen de la fila: el principal cuenta 1, el número escrito manda y el singular sin número es 1 (HYP01); el plural sin número no se resuelve.",
+   "condiciones": "Componente de un set.",
+   "consecuencia": "Asignar la multiplicidad; plural sin número → revisión.",
+   "casos": [
+    "I03.01.a",
+    "I03.01.b",
+    "I03.01.c",
+    "I03.01.d"
+   ]
+  },
+  "I03.02": {
+   "titulo": "Cantidad final",
+   "definicion": "La cantidad final es la cantidad del MTO (CANT., que es la del principal) por la multiplicidad; una pieza suelta conserva la cantidad tal cual.",
+   "condiciones": "Cantidad del MTO válida.",
+   "consecuencia": "Calcular la cantidad; ausente o contradictoria → revisión.",
+   "casos": [
+    "I03.02.a",
+    "I03.02.b",
+    "I03.02.c",
+    "I03.02.d"
+   ]
+  },
+  "V01.01": {
+   "titulo": "Atributos obligatorios",
+   "definicion": "Nombre, medida, calidad, material y norma son obligatorios; la longitud también salvo en tuercas y arandelas; el acabado en blanco es válido. Un obligatorio vacío nunca resuelve.",
+   "condiciones": "Toda línea.",
+   "consecuencia": "Si falta un obligatorio, la línea va a revisión.",
+   "casos": [
+    "V01.01.a",
+    "V01.01.b",
+    "V01.01.c",
+    "V01.01.d"
+   ]
+  },
+  "V02.01": {
+   "titulo": "Matriz de coherencias",
+   "definicion": "Las comprobaciones de coherencia forman una matriz común que usa la calidad real; lo que la base no conoce no es incompatible.",
+   "condiciones": "Atributos determinados.",
+   "consecuencia": "Aplicar las restricciones conocidas; lo desconocido queda «no verificado».",
+   "casos": [
+    "V02.01.a",
+    "V02.01.b",
+    "V02.01.c"
+   ]
+  },
+  "V02.02": {
+   "titulo": "Coherencia de la calidad",
+   "definicion": "La calidad debe ser compatible con el tipo de componente, el material, la norma original y la medida.",
+   "condiciones": "Calidad y atributo a comparar determinados.",
+   "consecuencia": "Incompatibilidad demostrada → incoherencia y revisión.",
+   "casos": [
+    "V02.02.a",
+    "V02.02.b",
+    "V02.02.c",
+    "V02.02.d",
+    "V02.02.e"
+   ]
+  },
+  "V02.03": {
+   "titulo": "Coherencia entre nombre y norma",
+   "definicion": "El tipo de componente debe estar contemplado por la norma, original y normalizada.",
+   "condiciones": "Nombre y norma conocidos.",
+   "consecuencia": "Compatible → superada; incompatible → revisión; sin conocimiento → «no verificada».",
+   "casos": [
+    "V02.03.a",
+    "V02.03.b",
+    "V02.03.c"
+   ]
+  },
+  "V02.04": {
+   "titulo": "Coherencia entre forma y norma",
+   "definicion": "La forma descrita debe coincidir con la geometría que define la norma, con cita de la norma.",
+   "condiciones": "Descriptor de forma y norma conocidos.",
+   "consecuencia": "Contradicción → revisión; sin conocimiento → «no verificado».",
+   "casos": [
+    "V02.04.a",
+    "V02.04.b",
+    "V02.04.c"
+   ]
+  },
+  "V02.05": {
+   "titulo": "Coherencia del set",
+   "definicion": "Los componentes de un set se validan también juntos: mismo sistema de medida, mismo diámetro y mismo paso si lo escriben.",
+   "condiciones": "Set con componentes con medida.",
+   "consecuencia": "Incoherencia de set → todos sus componentes a revisión.",
+   "casos": [
+    "V02.05.a",
+    "V02.05.b"
+   ]
+  },
+  "V03.01": {
+   "titulo": "Validación de la equivalencia normativa",
+   "definicion": "Tras normalizar una norma se comprueba la equivalencia: atributo no contemplado, incompatibilidad, diferencia dimensional, equivalencia errónea o condicionada.",
+   "condiciones": "Norma normalizada distinta de la original.",
+   "consecuencia": "Aviso o revisión según el caso (ver catálogo de restricciones).",
+   "casos": [
+    "V03.01.a",
+    "V03.01.b",
+    "V03.01.c",
+    "V03.01.d",
+    "V03.01.e",
+    "V03.01.f"
+   ]
+  },
+  "D01.01": {
+   "titulo": "Resolución de cada componente",
+   "definicion": "Cada atributo pasa por extracción, normalización y resolución, y cada componente se resuelve por separado.",
+   "condiciones": "Toda línea.",
+   "consecuencia": "La línea queda resuelta o en revisión.",
+   "casos": [
+    "D01.01.a",
+    "D01.01.b"
+   ]
+  },
+  "D01.02": {
+   "titulo": "Manda el bloqueo",
+   "definicion": "Si concurren varios conflictos, prevalece el bloqueante.",
+   "condiciones": "Varios conflictos en la línea.",
+   "consecuencia": "Aplicar el bloqueo.",
+   "casos": [
+    "D01.02"
+   ]
+  },
+  "D01.03": {
+   "titulo": "Estado del set",
+   "definicion": "Un set está resuelto solo si todos sus componentes lo están; mientras no, ninguno va a la RFQ.",
+   "condiciones": "Set con varios componentes.",
+   "consecuencia": "Retener los componentes resueltos hasta resolver el set.",
+   "casos": [
+    "D01.03"
+   ]
+  },
+  "D02.01": {
+   "titulo": "Los avisos no cambian el estado",
+   "definicion": "Un aviso informa de una diferencia no bloqueante; no envía la línea a revisión.",
+   "condiciones": "Diferencia técnica no bloqueante.",
+   "consecuencia": "Mostrar el aviso sin cambiar el estado.",
+   "casos": [
+    "D02.01"
+   ]
+  },
+  "D02.02": {
+   "titulo": "La ambigüedad compartida afecta a todos",
+   "definicion": "Si un dato ambiguo puede pertenecer a varios componentes, la ambigüedad afecta a todos ellos.",
+   "condiciones": "Dato de alcance compartido sin destinatario claro.",
+   "consecuencia": "Enviar a revisión los componentes afectados.",
+   "casos": [
+    "D02.02"
+   ]
+  },
+  "D03.01": {
+   "titulo": "Evidencia y regla de cada decisión",
+   "definicion": "Toda inferencia, aviso o bloqueo registra su evidencia y la regla aplicada.",
+   "condiciones": "Toda decisión del sistema.",
+   "consecuencia": "Registrar evidencia, regla y motivo en la traza.",
+   "casos": [
+    "D03.01.a",
+    "D03.01.b"
+   ]
+  },
+  "D03.02": {
+   "titulo": "Vínculo con la fila original",
+   "definicion": "Cada línea conserva su relación con la fila del MTO y su descripción íntegra.",
+   "condiciones": "Toda línea.",
+   "consecuencia": "Guardar la fila y el texto original.",
+   "casos": [
+    "D03.02.a",
+    "D03.02.b"
+   ]
+  },
+  "H01.01": {
+   "titulo": "Cada corrección vuelve a pasar el proceso",
+   "definicion": "Tras editar una línea se recalcula con las mismas tablas y validaciones, se re-verifica su set y las inferencias siguen a su evidencia; validar también re-verifica.",
+   "condiciones": "Edición o validación de una línea.",
+   "consecuencia": "Recalcular la línea y su set.",
+   "casos": [
+    "H01.01.a",
+    "H01.01.b",
+    "H01.01.c",
+    "H01.01.d",
+    "H01.01.e",
+    "H01.01.f",
+    "H01.01.g",
+    "H01.01.h"
+   ]
+  },
+  "H01.02": {
+   "titulo": "Revisión conjunta del set",
+   "definicion": "Los componentes de un set se revisan juntos: se ve el set completo y el componente que rompe la coherencia.",
+   "condiciones": "Revisión de un componente de un set.",
+   "consecuencia": "Mostrar el set y permitir aceptarlo o corregirlo.",
+   "casos": [
+    "H01.02"
+   ]
+  },
+  "H02.01": {
+   "titulo": "Lo humano no se corrige",
+   "definicion": "Ni la normalización ni las coherencias cambian el significado de un valor introducido por una persona.",
+   "condiciones": "Valor humano.",
+   "consecuencia": "Ajustar solo su formato; una incoherencia se señala.",
+   "casos": [
+    "H02.01"
+   ]
+  },
+  "H03.01": {
+   "titulo": "Alta sin calidad",
+   "definicion": "Crear un elemento sin calidad es una excepción que requiere confirmación de una persona.",
+   "condiciones": "Persona confirma el alta sin calidad.",
+   "consecuencia": "Permitirla y dejarla marcada.",
+   "casos": [
+    "H03.01"
+   ]
+  },
+  "H03.02": {
+   "titulo": "Excepción técnica autorizada",
+   "definicion": "Un comprador autorizado puede aceptar expresamente una incoherencia de una línea o de su set sin corregirla. El sistema no la oculta ni modifica la especificación: registra quién, cuándo, por qué y qué especificación exacta se aceptó.",
+   "condiciones": "Validación con reconocimiento de la incoherencia, nombre de quien autoriza y justificación.",
+   "consecuencia": "La línea (y las de su set bloqueadas solo por esa incoherencia) pasa a resuelta en modalidad manual excepcional: exportable e identificada en la RFQ, nunca contada como automatización. Caduca si cambia la especificación aceptada.",
+   "casos": [
+    "H03.02"
+   ]
+  },
+  "H03.03": {
+   "titulo": "Aceptación de una hipótesis por el cliente",
+   "definicion": "Solo el responsable del cliente acepta o revoca una hipótesis, para todo el cliente; nunca un comprador desde un MTO. Confirmar un valor concreto no confirma la hipótesis.",
+   "condiciones": "Decisión formal del cliente, con responsable, justificación y condiciones de aplicación.",
+   "consecuencia": "La hipótesis aceptada pasa a convención del cliente (E3) y vale en los tres sistemas; revocarla devuelve el comportamiento anterior. Queda el historial de decisiones.",
+   "casos": [
+    "H03.03"
+   ]
+  },
+  "H04.01": {
+   "titulo": "Agrupación de la RFQ",
+   "definicion": "Las referencias de la RFQ se agrupan sin mezclar acabados distintos ni asumir que calidades del mismo grupo sean intercambiables.",
+   "condiciones": "Exportación de la RFQ.",
+   "consecuencia": "Agrupar por nombre, norma, material y acabado; separar calidades reales.",
+   "casos": [
+    "H04.01.a",
+    "H04.01.b"
+   ]
+  }
+ },
+ "entradas": {
+  "I02.01.a": {
+   "fuente": "REGLA_ESCRITA",
+   "texto": "La medida se extrapola al resto del set",
+   "seccion": "§2",
+   "nivel": "E3",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Medida común del conjunto",
+    "definicion": "La medida es el único atributo que puede trasladarse entre componentes del conjunto.",
+    "condiciones": "Cuando falta la medida de un componente y existe una medida común sin contradicciones.",
+    "consecuencia": "Completar la medida según I02.01.b."
+   }
+  },
+  "N01.01.a": {
+   "fuente": "REGLA_ESCRITA",
+   "texto": "Nombre del elemento segun la tabla de nombres",
+   "seccion": "§3",
+   "nivel": "E3",
+   "catalogos": [
+    "CAT_NOMBRES"
+   ],
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Nombre normalizado del componente",
+    "definicion": "Los nombres se identifican mediante el catálogo de tipos de tornillería.",
+    "condiciones": "Nombre reconocido en el MTO.",
+    "consecuencia": "Asignar el nombre del catálogo."
+   }
+  },
+  "N01.02.a": {
+   "fuente": "REGLA_ESCRITA",
+   "texto": "Material escrito en el MTO",
+   "seccion": "§4",
+   "nivel": "E3",
+   "catalogos": [
+    "CAT_MATERIALES"
+   ],
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Material declarado",
+    "definicion": "El material escrito en el MTO constituye evidencia directa del material del componente y se normaliza con el catálogo de materiales (ACERO, STEEL → AC; INOXIDABLE, SS → INOX…).",
+    "condiciones": "Material explícito, reconocido en el catálogo de materiales y asociado al componente.",
+    "consecuencia": "Registrar el material normalizado."
+   }
+  },
+  "N03.01.a": {
+   "fuente": "REGLA_ESCRITA",
+   "texto": "Calidad segun el catalogo de calidades",
+   "seccion": "§5",
+   "nivel": "E3",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Calidad del componente",
+    "definicion": "La calidad se interpreta según el catálogo de calidades.",
+    "condiciones": "Calidad identificable.",
+    "consecuencia": "Registrar la calidad conforme al catálogo."
+   },
+   "catalogos": [
+    "CAT_GRUPOS_CALIDAD"
+   ]
+  },
+  "E01.01": {
+   "fuente": "REGLA_ESCRITA",
+   "texto": "Medida (metrica o en pulgadas)",
+   "seccion": "§6",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Sistema de medida",
+    "definicion": "La medida puede expresarse en sistema métrico o en pulgadas.",
+    "condiciones": "Medida identificable.",
+    "consecuencia": "Conservar el sistema dimensional."
+   }
+  },
+  "E01.01.b": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Medida en pulgadas con entero y fraccion separados por espacio -> fraccion mixta con guion",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Fracción mixta separada por espacio",
+    "definicion": "Determina cómo se lee una medida en pulgadas escrita con el entero y la fracción separados por espacio («1 1/8\"»).",
+    "condiciones": "Medida o longitud en pulgadas con el entero y la fracción separados por espacio.",
+    "consecuencia": "Normalizarla a fracción mixta con guion («1-1/8\"») mediante la hipótesis HYP05 si el sistema la autoriza; si no, la línea va a revisión."
+   }
+  },
+  "V01.01.a": {
+   "fuente": "REGLA_ESCRITA",
+   "texto": "Longitud: obligatoria salvo en tuercas y arandelas",
+   "seccion": "§7",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Longitud obligatoria",
+    "definicion": "La longitud es obligatoria salvo para tuercas y arandelas.",
+    "condiciones": "Según el tipo de componente.",
+    "consecuencia": "Exigir longitud cuando corresponda."
+   }
+  },
+  "N02.01.a": {
+   "fuente": "REGLA_ESCRITA",
+   "texto": "Norma segun la tabla de normalizacion",
+   "seccion": "§8",
+   "nivel": "E3",
+   "catalogos": [
+    "CAT_NORMAS_CLIENTE"
+   ],
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Norma de referencia",
+    "definicion": "Las normas se normalizan mediante la tabla de correspondencias.",
+    "condiciones": "Norma identificada.",
+    "consecuencia": "Aplicar la tabla."
+   }
+  },
+  "N01.03": {
+   "fuente": "REGLA_ESCRITA",
+   "texto": "Acabado segun la tabla; en blanco es valido",
+   "seccion": "§9",
+   "nivel": "E3",
+   "catalogos": [
+    "CAT_ACABADOS"
+   ],
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Acabado del componente",
+    "definicion": "El acabado se interpreta mediante su catálogo; su ausencia es válida.",
+    "condiciones": "Acabado identificado o no mencionado.",
+    "consecuencia": "Normalizar o dejar en blanco."
+   }
+  },
+  "I01.02.b": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Material deducido de la calidad segun su familia en la base de conocimiento (catalogo de material por calidad); algunas calidades solo lo fijan en un tipo de componente o con una norma concreta",
+   "origen": "Diseño propio",
+   "clasificacion": {
+    "tipo_fuente": "MIXTA",
+    "referencia": "Catálogo de material por calidad (fuente en cada fila)"
+   },
+   "nivel": "E4",
+   "conocimiento": true,
+   "catalogos": [
+    "TEC_MATERIAL_POR_CALIDAD",
+    "TEC_MATERIAL_POR_NORMA"
+   ],
+   "editorial": {
+    "naturaleza": "Correspondencia técnica",
+    "titulo": "Material por calidad",
+    "definicion": "La calidad identifica el material según su familia en el catálogo de material por calidad (p. ej. A2 → INOX, 8.8 → AC). Algunas calidades solo lo fijan en un tipo de componente (8 y 10, solo en tuercas) o con su norma (B7 con ASTM A193).",
+    "condiciones": "Material ausente; calidad del catálogo y, si la fila lo exige, el tipo de componente o la norma indicados.",
+    "consecuencia": "Inferir el material de la fila."
+   }
+  },
+  "I01.02.c": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Material fijado por la norma por si sola (catalogo de material por norma)",
+   "origen": "Diseño propio",
+   "clasificacion": {
+    "tipo_fuente": "MIXTA",
+    "referencia": "Catálogo de material por norma (fuente en cada fila)"
+   },
+   "nivel": "E4",
+   "conocimiento": true,
+   "catalogos": [
+    "TEC_MATERIAL_POR_NORMA"
+   ],
+   "editorial": {
+    "naturaleza": "Correspondencia técnica",
+    "titulo": "Material por norma",
+    "definicion": "La norma fija por sí sola el material del componente según el catálogo de material por norma (p. ej. ASTM F436 → AC).",
+    "condiciones": "Material ausente; norma del catálogo aplicable al componente.",
+    "consecuencia": "Inferir el material de la norma."
+   }
+  },
+  "I01.05.a": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "La norma no permite deducir la calidad",
+   "origen": "Diseño propio",
+   "clasificacion": {
+    "tipo_fuente": "DISENO_PROPIO",
+    "referencia": "Restricciones de inferencia"
+   },
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Límite de inferencia de calidad",
+    "definicion": "La norma por sí sola no determina la calidad.",
+    "condiciones": "Calidad ausente.",
+    "consecuencia": "No deducir la calidad."
+   }
+  },
+  "I01.05.b": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "La calidad no permite deducir la norma",
+   "origen": "Diseño propio",
+   "clasificacion": {
+    "tipo_fuente": "DISENO_PROPIO",
+    "referencia": "Restricciones de inferencia"
+   },
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Límite de inferencia de norma",
+    "definicion": "La calidad por sí sola no determina la norma.",
+    "condiciones": "Norma ausente.",
+    "consecuencia": "No deducir la norma solo desde la calidad."
+   }
+  },
+  "I01.02.a": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "El material solo se deduce si existe una regla univoca; sin ella no se deduce y la linea va a revision",
+   "origen": "Diseño propio",
+   "clasificacion": {
+    "tipo_fuente": "DISENO_PROPIO",
+    "referencia": "Criterio de unicidad"
+   },
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Material inequívocamente deducible",
+    "definicion": "La deducción del material requiere una correspondencia única.",
+    "condiciones": "Material ausente.",
+    "consecuencia": "Inferir si existe regla inequívoca; de lo contrario, revisión."
+   }
+  },
+  "INC_TUERCA_CLASE_TORNILLO": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Tuerca con clase de tornillo -> incoherencia",
+   "origen": "Diseño propio",
+   "principal": "V02",
+   "clasificacion": {
+    "tipo_fuente": "NORMA_TECNICA",
+    "referencia": "ISO 898-1 / ISO 898-2"
+   },
+   "conocimiento": true,
+   "catalogos": [
+    "TEC_COMPAT_CALIDAD_TIPO"
+   ],
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Clase de tornillo en una tuerca",
+    "definicion": "Una clase de resistencia propia de tornillos no es compatible con una tuerca en el contexto aplicable.",
+    "condiciones": "Tuerca con clase incompatible.",
+    "consecuencia": "Registrar incoherencia."
+   }
+  },
+  "INC_MATERIAL_CALIDAD": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Material explicito incompatible con la calidad -> incoherencia",
+   "origen": "Diseño propio",
+   "principal": "V02",
+   "clasificacion": {
+    "tipo_fuente": "NORMA_TECNICA",
+    "referencia": "ISO 898-1/-2, SAE J429, ISO 3506"
+   },
+   "conocimiento": true,
+   "catalogos": [
+    "TEC_COMPAT_MATERIAL_CALIDAD"
+   ],
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Compatibilidad entre material y calidad",
+    "definicion": "El material declarado debe ser compatible con la calidad indicada.",
+    "condiciones": "Ambos valores identificados y restricción aplicable.",
+    "consecuencia": "Registrar incoherencia si son incompatibles."
+   }
+  },
+  "INC_ARANDELA_CALIDAD": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Arandela con calidad de otro tipo de pieza (clase de tornillo o tuerca, grado ASTM de esparrago o tuerca) -> incoherencia",
+   "origen": "Diseño propio",
+   "principal": "V02",
+   "clasificacion": {
+    "tipo_fuente": "MIXTA",
+    "referencia": "ISO 898-1 / SAE J429, reglas de tornillería §5, ASTM A193 / A194"
+   },
+   "catalogos": [
+    "TEC_COMPAT_CALIDAD_TIPO"
+   ],
+   "editorial": {
+    "naturaleza": "Incidencia",
+    "titulo": "Arandela con calidad de otro tipo de pieza",
+    "definicion": "La calidad de una arandela es una clase de tornillo o de tuerca o un grado ASTM de espárrago o tuerca.",
+    "condiciones": "Componente ARANDELA con calidad determinada (p. ej. 8.8, 10, B7 o 2H).",
+    "consecuencia": "Registrar la incoherencia, conservar el valor, no deducir el material y enviar a revisión."
+   }
+  },
+  "INC_MATERIAL_NORMA": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "La norma implica un material distinto del de la calidad o del escrito -> incoherencia",
+   "origen": "Diseño propio",
+   "principal": "V02",
+   "clasificacion": {
+    "tipo_fuente": "MIXTA",
+    "referencia": "Material por norma (ASTM F436) frente a material por calidad o escrito"
+   },
+   "catalogos": [
+    "TEC_MATERIAL_POR_NORMA"
+   ],
+   "editorial": {
+    "naturaleza": "Incidencia",
+    "titulo": "La norma indica otro material",
+    "definicion": "La norma implica un material distinto del que se deduce de la calidad o del escrito en el MTO o por una persona.",
+    "condiciones": "Norma con material asociado (p. ej. ASTM F436) y calidad o material que apuntan a otro.",
+    "consecuencia": "Registrar la incoherencia, no deducir el material y enviar a revisión."
+   }
+  },
+  "INC_DUREZA_ISO_7089": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "La normalizacion a ISO 7089 introduce un conflicto de dureza",
+   "origen": "Diseño propio",
+   "principal": "V03",
+   "clasificacion": {
+    "tipo_fuente": "MIXTA",
+    "referencia": "ISO 7089 + criterio de equivalencias normativas"
+   },
+   "conocimiento": true,
+   "catalogos": [
+    "TEC_RESTRICCIONES_NORMAS"
+   ],
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Compatibilidad de dureza tras normalización",
+    "definicion": "La dureza original debe ser compatible con ISO 7089 cuando esta es la norma destino.",
+    "condiciones": "Normalización a ISO 7089 con dureza incompatible.",
+    "consecuencia": "Registrar conflicto de dureza."
+   }
+  },
+  "I02.02.a": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "No se heredan material, calidad ni norma entre los componentes de un set",
+   "origen": "Diseño propio",
+   "clasificacion": {
+    "tipo_fuente": "CLIENTE",
+    "referencia": "Reglas de tornillería §2 (sets)"
+   },
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Atributos propios de cada componente",
+    "definicion": "Material, calidad y norma pertenecen a cada componente y no se heredan del resto del set.",
+    "condiciones": "Conjunto de varios componentes.",
+    "consecuencia": "No extrapolar esos atributos."
+   }
+  },
+  "I01.05.c": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "El acabado no permite deducir el material",
+   "origen": "Diseño propio",
+   "clasificacion": {
+    "tipo_fuente": "DISENO_PROPIO",
+    "referencia": "Restricciones de inferencia"
+   },
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Acabado y material",
+    "definicion": "El acabado no determina por sí solo el material base.",
+    "condiciones": "Material ausente y acabado conocido.",
+    "consecuencia": "No inferir material desde el acabado."
+   }
+  },
+  "N02.02.a": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Norma explicita: se extrae y se normaliza",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Norma declarada",
+    "definicion": "La norma escrita constituye la referencia normativa original del componente.",
+    "condiciones": "Norma explícita.",
+    "consecuencia": "Extraer y normalizar."
+   },
+   "catalogos": [
+    "CAT_NORMAS_CLIENTE"
+   ]
+  },
+  "I01.03.a": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Norma ausente: se evaluan atributos y descripcion",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Evaluación de una norma ausente",
+    "definicion": "Las características y la descripción pueden aportar evidencia para identificar una norma no indicada.",
+    "condiciones": "Norma ausente.",
+    "consecuencia": "Evaluar la información disponible."
+   }
+  },
+  "I01.03.b": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Unica norma compatible respaldada por la base de conocimiento: se autocompleta",
+   "origen": "Diseño propio",
+   "nivel": "E4",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Identificación de una norma no especificada",
+    "definicion": "Una norma es deducible cuando las características disponibles identifican una única norma compatible respaldada por la base de conocimiento.",
+    "condiciones": "Norma ausente y evidencia suficiente.",
+    "consecuencia": "Completar la norma."
+   }
+  },
+  "I01.03.c": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Varias normas compatibles -> revision",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Varias normas posibles",
+    "definicion": "La información disponible no identifica una norma única cuando existen varias alternativas compatibles.",
+    "condiciones": "Más de una norma candidata.",
+    "consecuencia": "No elegir; revisión."
+   }
+  },
+  "I01.03.d": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Evidencia o base de conocimiento insuficientes -> revision",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Evidencia normativa insuficiente",
+    "definicion": "La norma no es deducible si faltan características o conocimiento técnico suficiente.",
+    "condiciones": "Norma ausente sin respaldo suficiente.",
+    "consecuencia": "Revisión."
+   }
+  },
+  "I02.02.b": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "La norma no se extrapola entre componentes de un set",
+   "origen": "Diseño propio",
+   "clasificacion": {
+    "tipo_fuente": "CLIENTE",
+    "referencia": "Reglas de tornillería §2 (sets)"
+   },
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Norma individual del componente",
+    "definicion": "La norma de un componente no determina la de los demás elementos del conjunto.",
+    "condiciones": "Set con varios componentes.",
+    "consecuencia": "No extrapolar la norma."
+   }
+  },
+  "D03.01.a": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Toda inferencia registra evidencia y regla",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Evidencia de la inferencia",
+    "definicion": "Cada inferencia debe estar respaldada por evidencia identificable y una regla.",
+    "condiciones": "Se realiza una inferencia.",
+    "consecuencia": "Registrar evidencia y regla."
+   }
+  },
+  "I01.04.a": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Medida metrica con longitud sin unidad -> mm",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Unidad de longitud con medida métrica",
+    "definicion": "Determina la unidad de una longitud escrita sin unidad cuando la medida del componente es métrica.",
+    "condiciones": "Medida métrica y longitud sin unidad.",
+    "consecuencia": "Asignar la unidad mediante la hipótesis HYP02 si el sistema la autoriza; si no, la línea va a revisión."
+   }
+  },
+  "I01.04.b": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Medida en pulgadas con longitud sin unidad improbable en pulgadas -> mm, unidad inferida",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Unidad de longitud con medida imperial",
+    "definicion": "Determina la unidad de una longitud escrita sin unidad cuando la medida es imperial y el valor no es plausible en pulgadas.",
+    "condiciones": "Medida imperial, longitud sin unidad y valor por encima del umbral de HYP04.",
+    "consecuencia": "Asignar mm mediante la hipótesis HYP04 si el sistema la autoriza; si no, la línea va a revisión."
+   }
+  },
+  "I01.04.c": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Medida en pulgadas con longitud sin unidad dudosa -> revision",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Unidad de longitud indeterminada",
+    "definicion": "Una medida imperial no permite determinar la unidad de una longitud sin unidad cuando subsiste la duda.",
+    "condiciones": "Longitud sin unidad y evidencia insuficiente.",
+    "consecuencia": "Revisión."
+   }
+  },
+  "INC_TORNILLO_CLASE_TUERCA": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Tornillo o esparrago con clase de tuerca (8 / 10: restriccion del cliente) o dureza HV (ISO 7089) -> incoherencia",
+   "origen": "Diseño propio",
+   "principal": "V02",
+   "clasificacion": {
+    "tipo_fuente": "MIXTA",
+    "referencia": "Reglas de tornillería §5 (clases 8 y 10) + ISO 7089 (durezas HV)"
+   },
+   "catalogos": [
+    "TEC_COMPAT_CALIDAD_TIPO"
+   ],
+   "editorial": {
+    "naturaleza": "Incidencia",
+    "titulo": "Clase o dureza incompatible con tornillo",
+    "definicion": "El tornillo o espárrago presenta una clase de tuerca 8/10 o una dureza HV considerada incompatible.",
+    "condiciones": "Tipo y calidad indicados.",
+    "consecuencia": "Registrar incoherencia."
+   }
+  },
+  "N02.01.b": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Aplicar las equivalencias de normalizacion del cliente",
+   "origen": "Diseño propio",
+   "clasificacion": {
+    "tipo_fuente": "CLIENTE",
+    "referencia": "Reglas de tornillería §8 (tabla de normalización)"
+   },
+   "nivel": "E3",
+   "catalogos": [
+    "CAT_NORMAS_CLIENTE"
+   ],
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Correspondencias normativas del cliente",
+    "definicion": "La tabla del cliente establece las correspondencias de normalización de normas.",
+    "condiciones": "Norma incluida en la tabla.",
+    "consecuencia": "Aplicar la correspondencia."
+   }
+  },
+  "N02.02.b": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Conservar siempre la norma original y la normalizada",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Conservación de ambas normas",
+    "definicion": "La norma original y la normalizada son referencias diferenciadas que deben conservarse.",
+    "condiciones": "Normalización de una norma.",
+    "consecuencia": "Guardar ambos valores."
+   }
+  },
+  "P01.01.b": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "No cambiar automaticamente calidad, material ni dimensiones porque cambie la norma",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Conservación de especificaciones",
+    "definicion": "Cambiar la norma no autoriza a modificar calidad, material ni dimensiones.",
+    "condiciones": "Equivalencia normativa aplicada.",
+    "consecuencia": "Mantener los demás atributos."
+   }
+  },
+  "V03.01.a": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Calidad o material no contemplado en la norma destino, sin incompatibilidad demostrada -> aviso",
+   "origen": "Diseño propio",
+   "catalogos": [
+    "TEC_RESTRICCIONES_NORMAS"
+   ],
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Atributo no contemplado",
+    "definicion": "La norma destino no contempla una calidad o material, sin que se haya demostrado incompatibilidad.",
+    "condiciones": "Atributo no contemplado identificado.",
+    "consecuencia": "Emitir aviso."
+   }
+  },
+  "V03.01.b": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Incompatibilidad tecnica demostrada -> REVISION_MANUAL",
+   "origen": "Diseño propio",
+   "catalogos": [
+    "TEC_RESTRICCIONES_NORMAS"
+   ],
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Incompatibilidad técnica",
+    "definicion": "La especificación presenta una incompatibilidad técnica demostrada con la norma destino.",
+    "condiciones": "Incompatibilidad identificado.",
+    "consecuencia": "Revisión manual."
+   }
+  },
+  "V03.01.c": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Diferencia dimensional conocida que no contradice requisitos explicitos -> aviso",
+   "origen": "Diseño propio",
+   "catalogos": [
+    "TEC_RESTRICCIONES_NORMAS"
+   ],
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Diferencia dimensional",
+    "definicion": "La norma destino introduce una diferencia dimensional conocida que no contradice requisitos explícitos.",
+    "condiciones": "Diferencia dimensional identificado.",
+    "consecuencia": "Emitir aviso."
+   }
+  },
+  "V03.01.d": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Equivalencia objetivamente erronea -> REVISION_MANUAL",
+   "origen": "Diseño propio",
+   "catalogos": [
+    "TEC_RESTRICCIONES_NORMAS"
+   ],
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Equivalencia errónea",
+    "definicion": "La correspondencia entre la norma original y la destino es objetivamente incorrecta.",
+    "condiciones": "Equivalencia errónea identificada.",
+    "consecuencia": "Revisión manual."
+   }
+  },
+  "V03.01.e": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Equivalencia condicionada: se validan sus condiciones de aplicacion",
+   "origen": "Diseño propio",
+   "catalogos": [
+    "TEC_RESTRICCIONES_NORMAS"
+   ],
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Equivalencia condicionada",
+    "definicion": "La validez de una equivalencia depende del cumplimiento de condiciones técnicas específicas.",
+    "condiciones": "Equivalencia condicionada.",
+    "consecuencia": "Verificar sus condiciones."
+   }
+  },
+  "P01.02": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "No se corrige la tabla del cliente por iniciativa propia; ante una equivalencia errónea no se sustituye la ISO",
+   "origen": "Diseño propio",
+   "catalogos": [
+    "TEC_RESTRICCIONES_NORMAS"
+   ],
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Respeto a la tabla del cliente",
+    "definicion": "Una equivalencia errónea no autoriza al sistema a sustituir unilateralmente la norma destino.",
+    "condiciones": "Equivalencia errónea.",
+    "consecuencia": "Conservar la correspondencia y señalar el problema."
+   }
+  },
+  "D03.01.b": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Cada aviso o bloqueo registra evidencia (norma y clausula o tabla), regla y motivo",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Justificación de avisos y bloqueos",
+    "definicion": "Los avisos y bloqueos normativos requieren evidencia, regla y motivo identificables.",
+    "condiciones": "Incidencia normativa.",
+    "consecuencia": "Registrar norma y cláusula o tabla, regla y motivo."
+   }
+  },
+  "D01.02": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Si concurren varios conflictos, prevalece el bloqueante",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Precedencia de bloqueos",
+    "definicion": "Una incidencia bloqueante prevalece sobre incidencias no bloqueantes concurrentes.",
+    "condiciones": "Varios conflictos simultáneos.",
+    "consecuencia": "Aplicar el bloqueo."
+   }
+  },
+  "INC_EQUIV_DUREZA": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Dureza HV no valida para la ISO 7089 introducida por normalizacion -> REVISION_MANUAL",
+   "origen": "Diseño propio",
+   "principal": "V03",
+   "clasificacion": {
+    "tipo_fuente": "NORMA_TECNICA",
+    "referencia": "ISO 7089"
+   },
+   "catalogos": [
+    "TEC_RESTRICCIONES_NORMAS"
+   ],
+   "editorial": {
+    "naturaleza": "Incidencia",
+    "titulo": "Dureza incompatible con ISO 7089",
+    "definicion": "La dureza HV indicada no es válida para ISO 7089 según la restricción aplicada.",
+    "condiciones": "ISO 7089 introducida por normalización.",
+    "consecuencia": "Revisión manual."
+   }
+  },
+  "INC_EQUIV_ERRONEA": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Equivalencia DIN->ISO erronea en la tabla del cliente -> REVISION_MANUAL",
+   "origen": "Diseño propio",
+   "principal": "V03",
+   "clasificacion": {
+    "tipo_fuente": "MIXTA",
+    "referencia": "Tabla del cliente + ISO 8676"
+   },
+   "catalogos": [
+    "TEC_RESTRICCIONES_NORMAS"
+   ],
+   "editorial": {
+    "naturaleza": "Incidencia",
+    "titulo": "Correspondencia DIN–ISO errónea",
+    "definicion": "La equivalencia DIN–ISO registrada en la tabla del cliente es incorrecta.",
+    "condiciones": "Equivalencia errónea demostrada.",
+    "consecuencia": "Revisión manual."
+   }
+  },
+  "INC_EQUIV_PASO": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Paso de rosca que contradice la equivalencia DIN->ISO -> REVISION_MANUAL",
+   "origen": "Diseño propio",
+   "principal": "V03",
+   "clasificacion": {
+    "tipo_fuente": "NORMA_TECNICA",
+    "referencia": "ISO 261"
+   },
+   "catalogos": [
+    "TEC_RESTRICCIONES_NORMAS"
+   ],
+   "editorial": {
+    "naturaleza": "Incidencia",
+    "titulo": "Paso incompatible con equivalencia",
+    "definicion": "El paso de rosca indicado contradice una condición de la equivalencia DIN–ISO.",
+    "condiciones": "Paso conocido y condición incumplida.",
+    "consecuencia": "Revisión manual."
+   }
+  },
+  "AV_NO_CONTEMPLADO": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Calidad o material no contemplado por la norma destino -> aviso",
+   "origen": "Diseño propio",
+   "principal": "V03",
+   "clasificacion": {
+    "tipo_fuente": "NORMA_TECNICA",
+    "referencia": "Norma destino"
+   },
+   "editorial": {
+    "naturaleza": "Aviso",
+    "titulo": "Calidad o material no contemplado",
+    "definicion": "La norma destino no contempla el material o calidad indicados.",
+    "condiciones": "Atributo no contemplado.",
+    "consecuencia": "Emitir aviso."
+   }
+  },
+  "AV_DIFERENCIA_ENTRECARAS": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Diferencia de entrecaras DIN->ISO -> aviso",
+   "origen": "Diseño propio",
+   "principal": "V03",
+   "clasificacion": {
+    "tipo_fuente": "NORMA_TECNICA",
+    "referencia": "Tablas de entrecaras DIN / ISO"
+   },
+   "catalogos": [
+    "TEC_RESTRICCIONES_NORMAS"
+   ],
+   "editorial": {
+    "naturaleza": "Aviso",
+    "titulo": "Diferencia de anchura entre caras",
+    "definicion": "La anchura entre caras difiere entre la norma DIN original y la ISO destino.",
+    "condiciones": "Diferencia identificada.",
+    "consecuencia": "Emitir aviso."
+   }
+  },
+  "AV_DIFERENCIA_ALTURA_TUERCA": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Diferencia de altura de tuerca DIN 934 -> ISO 4032 -> aviso",
+   "origen": "Diseño propio",
+   "principal": "V03",
+   "clasificacion": {
+    "tipo_fuente": "NORMA_TECNICA",
+    "referencia": "DIN 934 e ISO 4032"
+   },
+   "catalogos": [
+    "TEC_RESTRICCIONES_NORMAS"
+   ],
+   "editorial": {
+    "naturaleza": "Aviso",
+    "titulo": "Diferencia de altura de tuerca",
+    "definicion": "La altura de la tuerca difiere entre DIN 934 e ISO 4032.",
+    "condiciones": "Diferencia identificada.",
+    "consecuencia": "Emitir aviso."
+   }
+  },
+  "AV_DIFERENCIA_DIMENSION_ARANDELA": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Diferencia de medidas de arandela DIN 125 -> ISO 7089 desde M39 -> aviso",
+   "origen": "Diseño propio",
+   "principal": "V03",
+   "clasificacion": {
+    "tipo_fuente": "NORMA_TECNICA",
+    "referencia": "DIN 125 e ISO 7089"
+   },
+   "catalogos": [
+    "TEC_RESTRICCIONES_NORMAS"
+   ],
+   "editorial": {
+    "naturaleza": "Aviso",
+    "titulo": "Diferencia de medidas de arandela",
+    "definicion": "Las arandelas DIN 125 e ISO 7089 coinciden hasta M36; desde M39 cambian el diámetro interior y, en algunas medidas, el espesor.",
+    "condiciones": "Arandela DIN 125 normalizada a ISO 7089 de M39 o mayor.",
+    "consecuencia": "Emitir aviso."
+   }
+  },
+  "AV_PASO_NO_VERIFICABLE": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Condicion de paso no verificable en la medida -> aviso",
+   "origen": "Diseño propio",
+   "principal": "V03",
+   "clasificacion": {
+    "tipo_fuente": "NORMA_TECNICA",
+    "referencia": "ISO 261"
+   },
+   "catalogos": [
+    "TEC_RESTRICCIONES_NORMAS"
+   ],
+   "editorial": {
+    "naturaleza": "Aviso",
+    "titulo": "Paso de rosca no verificable",
+    "definicion": "La medida disponible no permite comprobar la condición relativa al paso de rosca.",
+    "condiciones": "Equivalencia condicionada sin paso verificable.",
+    "consecuencia": "Emitir aviso."
+   }
+  },
+  "S01.01.a": {
+   "fuente": "CLIENTE",
+   "texto": "Cada tipo de componente va en su propia linea",
+   "origen": "Cliente",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Separación de componentes",
+    "definicion": "Cada tipo de componente del conjunto constituye una línea de compra propia.",
+    "condiciones": "Fila con uno o varios tipos.",
+    "consecuencia": "Generar líneas separadas."
+   }
+  },
+  "D03.02.a": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Se mantiene la relacion de cada componente con la fila original del MTO",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Vinculación con la fila original",
+    "definicion": "Cada componente conserva su relación con la fila de origen.",
+    "condiciones": "Descomposición de una fila.",
+    "consecuencia": "Registrar vínculo."
+   }
+  },
+  "S01.01.b": {
+   "fuente": "CLIENTE",
+   "texto": "No se generan componentes que no esten mencionados explicitamente (un set no se completa por convencion)",
+   "origen": "Cliente",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Composición explícita",
+    "definicion": "Un conjunto contiene únicamente los componentes mencionados explícitamente.",
+    "condiciones": "Descripción de un set.",
+    "consecuencia": "No generar componentes no mencionados."
+   }
+  },
+  "D01.01.b": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Cada componente se resuelve y se valida por separado",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Evaluación individual",
+    "definicion": "Cada componente tiene su propia especificación y estado de validación.",
+    "condiciones": "Set descompuesto.",
+    "consecuencia": "Validar y resolver individualmente."
+   }
+  },
+  "D03.02.b": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Se conserva la descripcion original del set para la trazabilidad",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Descripción original del conjunto",
+    "definicion": "La descripción íntegra del set constituye evidencia de origen.",
+    "condiciones": "Set descompuesto.",
+    "consecuencia": "Conservar la descripción."
+   }
+  },
+  "E05.01.a": {
+   "fuente": "CLIENTE",
+   "texto": "Acabado asociado explicitamente a un componente: se asigna a ese componente",
+   "origen": "Cliente",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Acabado individual explícito",
+    "definicion": "Un acabado asociado explícitamente a un componente pertenece a ese componente.",
+    "condiciones": "Asociación explícita individual.",
+    "consecuencia": "Asignar el acabado."
+   }
+  },
+  "E05.01.b": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Acabado asociado explicitamente a todo el conjunto: se asigna a todos los componentes",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Acabado común explícito",
+    "definicion": "Un acabado expresamente referido a todo el conjunto pertenece a todos sus componentes.",
+    "condiciones": "Alcance global explícito.",
+    "consecuencia": "Asignar a todos."
+   }
+  },
+  "V01.01.c": {
+   "fuente": "CLIENTE",
+   "texto": "No se menciona ningun acabado: en blanco",
+   "origen": "Cliente",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Acabado no especificado",
+    "definicion": "La ausencia de una mención de acabado es válida.",
+    "condiciones": "Ningún acabado mencionado.",
+    "consecuencia": "Dejar en blanco."
+   }
+  },
+  "E05.01.c": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Se menciona un acabado pero su alcance es ambiguo -> REVISION_MANUAL en los componentes afectados",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Alcance de acabado ambiguo",
+    "definicion": "Un acabado mencionado no tiene un destinatario inequívoco dentro del set.",
+    "condiciones": "Alcance indeterminado.",
+    "consecuencia": "Revisión de los componentes afectados."
+   }
+  },
+  "I02.02.d": {
+   "fuente": "CLIENTE",
+   "texto": "Acabado asociado a otro componente: no se extrapola; este componente queda en blanco",
+   "origen": "Cliente",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Acabado de otro componente",
+    "definicion": "El acabado de un componente no se hereda por los demás.",
+    "condiciones": "Acabado asociado a otro componente.",
+    "consecuencia": "Dejar en blanco el componente sin acabado."
+   }
+  },
+  "H04.01.a": {
+   "fuente": "CLIENTE",
+   "texto": "Acabados diferentes no se agrupan como la misma referencia",
+   "origen": "Cliente",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Separación por acabado",
+    "definicion": "Los acabados distintos identifican referencias de compra diferentes.",
+    "condiciones": "Agrupación de referencias.",
+    "consecuencia": "No agrupar acabados distintos."
+   }
+  },
+  "I03.02.a": {
+   "fuente": "CLIENTE",
+   "texto": "Elemento individual: se mantiene la cantidad original",
+   "origen": "Cliente",
+   "nivel": "E2",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Cantidad de pieza individual",
+    "definicion": "La cantidad de una pieza individual coincide con la cantidad indicada en el MTO.",
+    "condiciones": "Fila de una sola pieza.",
+    "consecuencia": "Conservar cantidad."
+   }
+  },
+  "I03.01.a": {
+   "fuente": "CLIENTE",
+   "texto": "Elemento principal sin multiplicidad adicional: M = 1",
+   "origen": "Cliente",
+   "clasificacion": {
+    "tipo_fuente": "DISENO_PROPIO",
+    "referencia": "Interpretación propia; sin respaldo explícito en las reglas del cliente"
+   },
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Multiplicidad del principal",
+    "definicion": "El elemento principal sin multiplicidad adicional se interpreta como una unidad por conjunto.",
+    "condiciones": "Principal sin multiplicidad.",
+    "consecuencia": "Asignar multiplicidad 1."
+   }
+  },
+  "I03.01.b": {
+   "fuente": "CLIENTE",
+   "texto": "Multiplicidad explicita: se usa el valor indicado",
+   "origen": "Cliente",
+   "nivel": "E2",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Multiplicidad declarada",
+    "definicion": "La multiplicidad explícita determina las unidades del componente por conjunto.",
+    "condiciones": "Número indicado.",
+    "consecuencia": "Usar ese número."
+   }
+  },
+  "I03.01.c": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Componente en singular sin multiplicidad: M = 1 (convencion linguistica propia, no confirmada por el cliente)",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Componente en singular sin número",
+    "definicion": "Determina la multiplicidad de un componente mencionado en singular sin número.",
+    "condiciones": "Singular sin multiplicidad explícita.",
+    "consecuencia": "Asignar multiplicidad 1 mediante la hipótesis HYP01."
+   }
+  },
+  "I03.01.d": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Componente en plural sin multiplicidad -> REVISION_MANUAL",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Plural sin multiplicidad",
+    "definicion": "Una mención en plural sin número no determina cuántas unidades contiene el conjunto.",
+    "condiciones": "Plural sin multiplicidad.",
+    "consecuencia": "Revisión manual."
+   }
+  },
+  "S01.01.c": {
+   "fuente": "CLIENTE",
+   "texto": "Componente no mencionado: no se genera la linea",
+   "origen": "Cliente",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Componente no mencionado",
+    "definicion": "La composición no incluye componentes ausentes de la descripción.",
+    "condiciones": "Componente no mencionado.",
+    "consecuencia": "No generar línea."
+   }
+  },
+  "I03.02.d": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Cantidad ausente, invalida o contradictoria -> REVISION_MANUAL",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Cantidad indeterminada o contradictoria",
+    "definicion": "La cantidad debe estar disponible, ser válida y no presentar contradicciones.",
+    "condiciones": "Cantidad ausente, inválida o contradictoria.",
+    "consecuencia": "Revisión manual."
+   }
+  },
+  "I03.02.b": {
+   "fuente": "CLIENTE",
+   "texto": "Multiplicidad determinada: cantidad final = cantidad del MTO x multiplicidad",
+   "origen": "Cliente",
+   "nivel": "E2",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Cantidad total por componente",
+    "definicion": "La cantidad final es el producto de la cantidad base del MTO y la multiplicidad del componente.",
+    "condiciones": "Multiplicidad y cantidad base determinadas.",
+    "consecuencia": "Calcular cantidad final."
+   }
+  },
+  "I02.01.b": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "La medida se extrapola solo si hay una unica medida en el set y ninguna contradiccion",
+   "origen": "Diseño propio",
+   "clasificacion": {
+    "tipo_fuente": "MIXTA",
+    "referencia": "Reglas de tornillería §2 + condiciones de seguridad propias"
+   },
+   "nivel": "E3",
+   "editorial": {
+    "naturaleza": "Traza / salvaguarda",
+    "titulo": "Medida común inequívoca",
+    "definicion": "La medida puede compartirse si existe una única medida en el set y no hay contradicciones.",
+    "condiciones": "Componente sin medida y medida común inequívoca.",
+    "consecuencia": "Extrapolar la medida."
+   }
+  },
+  "E01.02.a": {
+   "fuente": "CLIENTE",
+   "texto": "Se extrae la calidad cuando se puede identificar sin ambiguedad en el MTO",
+   "origen": "Cliente",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Calidad explícita inequívoca",
+    "definicion": "Una calidad es identificable cuando su significado como calidad no es ambiguo.",
+    "condiciones": "Calidad identificada en MTO.",
+    "consecuencia": "Extraerla."
+   }
+  },
+  "N03.01.c": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Se conserva el valor original, sin sustituirlo por un equivalente",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Conservación de calidad real",
+    "definicion": "La calidad original no se sustituye por otra de su grupo de equivalencia.",
+    "condiciones": "Calidad identificada.",
+    "consecuencia": "Conservar valor."
+   }
+  },
+  "N03.02.a": {
+   "fuente": "CLIENTE",
+   "texto": "Se asigna el grupo segun la tabla de equivalencias",
+   "origen": "Cliente",
+   "nivel": "E3",
+   "catalogos": [
+    "CAT_GRUPOS_CALIDAD"
+   ],
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Grupo de calidad",
+    "definicion": "Cada calidad incluida en la tabla pertenece al grupo allí indicado.",
+    "condiciones": "Calidad contemplada en tabla.",
+    "consecuencia": "Asignar grupo."
+   }
+  },
+  "E01.02.b": {
+   "fuente": "CLIENTE",
+   "texto": "Se extraen las calidades externas identificadas explicitamente como calidad (GR B7, CLASE 5.8)",
+   "origen": "Cliente",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Calidad externa identificada",
+    "definicion": "Una calidad fuera del catálogo es admisible si se identifica explícitamente como tal.",
+    "condiciones": "Ej. GR B7 o CLASE 5.8.",
+    "consecuencia": "Extraer calidad externa."
+   }
+  },
+  "N03.02.b": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Las calidades externas van al grupo GR (solo categoria: no implica equivalencia)",
+   "origen": "Diseño propio",
+   "catalogos": [
+    "CAT_GRUPOS_CALIDAD"
+   ],
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Grupo de calidades externas",
+    "definicion": "GR clasifica calidades externas sin establecer equivalencia entre ellas.",
+    "condiciones": "Calidad externa identificada.",
+    "consecuencia": "Asignar GR."
+   }
+  },
+  "E01.02.c": {
+   "fuente": "CLIENTE",
+   "texto": "No se extrae un valor si no se sabe si es una calidad",
+   "origen": "Cliente",
+   "clasificacion": {
+    "tipo_fuente": "MIXTA",
+    "referencia": "Requisito del cliente (N03.01.a) + criterio de identificación propio"
+   },
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Valor de significado incierto",
+    "definicion": "Un valor no constituye calidad identificada si no se sabe si representa una calidad.",
+    "condiciones": "Significado ambiguo.",
+    "consecuencia": "No extraer como calidad."
+   }
+  },
+  "I02.02.c": {
+   "fuente": "CLIENTE",
+   "texto": "La calidad no se extrapola ni se hereda entre componentes de un set",
+   "origen": "Cliente",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Calidad individual del componente",
+    "definicion": "La calidad de una pieza no determina la de otra del conjunto.",
+    "condiciones": "Set con varios componentes.",
+    "consecuencia": "No extrapolar calidad."
+   }
+  },
+  "I01.05.d": {
+   "fuente": "CLIENTE",
+   "texto": "No se deduce la calidad por aproximacion ni eligiendo la mas probable",
+   "origen": "Cliente",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Calidad sin respaldo suficiente",
+    "definicion": "La calidad no puede determinarse por aproximación ni por probabilidad aparente.",
+    "condiciones": "Calidad no identificada.",
+    "consecuencia": "No deducirla."
+   }
+  },
+  "V01.01.b": {
+   "fuente": "CLIENTE",
+   "texto": "Calidad ausente o no identificable -> REVISION_MANUAL",
+   "origen": "Cliente",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Calidad no determinada",
+    "definicion": "La calidad obligatoria está ausente o no puede identificarse.",
+    "condiciones": "Calidad sin determinar.",
+    "consecuencia": "Revisión manual."
+   }
+  },
+  "H03.01": {
+   "fuente": "CLIENTE",
+   "texto": "Se permite crear el elemento sin calidad tras la intervencion de una persona",
+   "origen": "Cliente",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Omisión de calidad autorizada",
+    "definicion": "La creación de un elemento sin calidad es una excepción que requiere intervención humana.",
+    "condiciones": "Persona autoriza omisión.",
+    "consecuencia": "Permitir crear sin calidad."
+   }
+  },
+  "V02.01.c": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Las validaciones e inferencias tecnicas usan la calidad original, nunca el grupo",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Calidad real en comprobaciones",
+    "definicion": "La calidad original, no su grupo, es la evidencia para inferencias y validaciones técnicas.",
+    "condiciones": "Validación o inferencia.",
+    "consecuencia": "Usar calidad real."
+   }
+  },
+  "H04.01.b": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Los grupos sirven para clasificar y reconciliar comercialmente, sin asumir que las piezas son intercambiables",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Agrupación comercial de calidades",
+    "definicion": "Los grupos permiten clasificar y reconciliar comercialmente, sin acreditar intercambiabilidad.",
+    "condiciones": "Clasificación o reconciliación.",
+    "consecuencia": "No asumir equivalencia de compra."
+   }
+  },
+  "E05.02": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Calidad al final de la frase de un set: alcance ambiguo; no se extrae en ningun componente y todos van a REVISION_MANUAL",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Calidad final de alcance ambiguo",
+    "definicion": "Una calidad situada al final de la descripción del set tiene alcance ambiguo.",
+    "condiciones": "Calidad final de un set.",
+    "consecuencia": "No asignar a ningún componente; revisión de todos."
+   }
+  },
+  "V02.02.a": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Coherencia CALIDAD <-> NOMBRE: incompatibilidad demostrada -> REVISION_MANUAL",
+   "origen": "Cliente (8 y 10 solo en tuercas) o norma citada en la evidencia del hallazgo",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Compatibilidad entre calidad y tipo",
+    "definicion": "La calidad debe ser compatible con el tipo de componente.",
+    "condiciones": "Restricción demostrada.",
+    "consecuencia": "Revisión si incompatible."
+   }
+  },
+  "V02.02.b": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Coherencia CALIDAD <-> MATERIAL: incompatibilidad demostrada -> REVISION_MANUAL",
+   "origen": "Cliente (8 y 10 solo en tuercas) o norma citada en la evidencia del hallazgo",
+   "catalogos": [
+    "TEC_COMPAT_MATERIAL_CALIDAD"
+   ],
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Compatibilidad entre calidad y material",
+    "definicion": "La calidad debe ser compatible con el material.",
+    "condiciones": "Restricción demostrada.",
+    "consecuencia": "Revisión si incompatible."
+   }
+  },
+  "V02.02.c": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Coherencia CALIDAD <-> NORMA original: incompatibilidad demostrada -> REVISION_MANUAL",
+   "origen": "Cliente (8 y 10 solo en tuercas) o norma citada en la evidencia del hallazgo",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Compatibilidad con norma original",
+    "definicion": "La calidad debe ser compatible con la norma original.",
+    "condiciones": "Restricción demostrada.",
+    "consecuencia": "Revisión si incompatible."
+   }
+  },
+  "V03.01.f": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Coherencia CALIDAD <-> NORMA normalizada: casos de la validacion de equivalencias (V03.01)",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Compatibilidad con norma normalizada",
+    "definicion": "La calidad se evalúa frente a la norma destino según los casos de la validación de equivalencias (V03.01).",
+    "condiciones": "Norma normalizada y calidad conocidas.",
+    "consecuencia": "Aplicar el tratamiento de equivalencias normativas.",
+    "texto": "Coherencia CALIDAD <-> NORMA normalizada: casos de la validacion de equivalencias (V03.01)"
+   },
+   "catalogos": [
+    "TEC_RESTRICCIONES_NORMAS"
+   ]
+  },
+  "V02.02.d": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Coherencia CALIDAD <-> MEDIDA, solo con una restriccion normativa verificada -> REVISION_MANUAL",
+   "origen": "Cliente (8 y 10 solo en tuercas) o norma citada en la evidencia del hallazgo",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Compatibilidad entre calidad y medida",
+    "definicion": "La calidad y la medida se contrastan únicamente mediante restricciones normativas verificadas.",
+    "condiciones": "Restricción aplicable verificada.",
+    "consecuencia": "Revisión si incompatible."
+   }
+  },
+  "E02.01.a": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "El atributo que contiene la columna se identifica por su contenido, no por su nombre",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Interpretación del contenido de columnas",
+    "definicion": "El significado de un dato depende de su contenido, no del encabezado de la columna.",
+    "condiciones": "Dato en columna del MTO.",
+    "consecuencia": "Identificar atributo."
+   }
+  },
+  "E03.01": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Fila de un solo elemento: el contenido de la columna se aplica a ese elemento",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Columna de una pieza individual",
+    "definicion": "Los datos de una fila con un solo componente se refieren a ese componente.",
+    "condiciones": "Fila individual.",
+    "consecuencia": "Asignar contenido."
+   }
+  },
+  "E03.02.a": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Fila de set: la calidad, la norma o el material de la columna se aplican solo al principal; nunca se extrapolan",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Datos de columna en un set",
+    "definicion": "En un set, la calidad, la norma o el material de la columna se atribuyen solo al principal y nunca se extrapolan al resto.",
+    "condiciones": "Fila de set con datos en la columna MATERIAL.",
+    "consecuencia": "Asignar al principal. La calidad aislada (y el material que se deduce de ella) se asigna mediante HYP06 si el sistema la autoriza; si no, queda sin asignar y la línea va a revisión."
+   }
+  },
+  "E03.02.b": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "La medida de la columna se aplica al principal y se extrapola al resto del set segun I02.01",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Medida de columna en un set",
+    "definicion": "Determina a qué componente pertenece la medida aislada de la columna MEDIDA.",
+    "condiciones": "Fila de set con una medida en la columna MEDIDA.",
+    "consecuencia": "Asignarla al principal mediante HYP03 si el sistema la autoriza y extrapolarla al resto del set (I02.01.a).",
+    "texto": "La medida de la columna se aplica al principal y se extrapola al resto del set (I02.01.a)"
+   }
+  },
+  "I03.02.c": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "La cantidad (CANT.) siempre se refiere al principal",
+   "origen": "Diseño propio",
+   "clasificacion": {
+    "tipo_fuente": "DISENO_PROPIO",
+    "referencia": "Convención de formato del MTO pendiente de justificar"
+   },
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Cantidad de columna del principal",
+    "definicion": "La cantidad CANT. se interpreta como referida al elemento principal.",
+    "condiciones": "Cantidad en columna.",
+    "consecuencia": "Usar como cantidad del principal."
+   }
+  },
+  "E04.01": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Descripcion y columna dan el mismo atributo para el mismo componente: si no coinciden -> REVISION_MANUAL; si coinciden, queda confirmado",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Consistencia entre descripción y columna",
+    "definicion": "Dos valores del mismo atributo del mismo componente deben coincidir.",
+    "condiciones": "Atributo presente en ambas fuentes.",
+    "consecuencia": "Confirmar si coinciden; revisión si discrepan."
+   }
+  },
+  "E03.02.c": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Columna con varios grupos: cada grupo se compara con el componente cuya descripcion contiene esa misma norma; un grupo sin componente -> revision",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Asociación por norma de grupos de columna",
+    "definicion": "Cada grupo de datos de una columna se vincula mediante coincidencia de norma con el componente descrito.",
+    "condiciones": "Columna con varios grupos.",
+    "consecuencia": "Comparar; revisión si un grupo no tiene componente."
+   }
+  },
+  "E03.03": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Los componentes no principales solo tienen la calidad de su propio fragmento de la descripcion; si no -> FALTA_DATO_MTO:calidad",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Calidad de componentes secundarios",
+    "definicion": "La calidad de un secundario procede de su propio fragmento descriptivo.",
+    "condiciones": "Componente no principal.",
+    "consecuencia": "Si falta, registrar FALTA_DATO_MTO:calidad."
+   }
+  },
+  "E05.01.d": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Acabado al final de un set sin 'todos', 'todas' o 'all': alcance ambiguo (E05.01.c)",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Acabado final sin alcance global",
+    "definicion": "Un acabado final sin indicación todos, todas o all tiene alcance ambiguo según E05.01.c.",
+    "condiciones": "Acabado final de un set.",
+    "consecuencia": "Aplicar E05.01.c."
+   }
+  },
+  "E05.03.b": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Fragmento no reconocido al final de un set: todos los componentes van a REVISION_MANUAL; no se amplia la tabla de acabados",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Fragmento final no reconocido",
+    "definicion": "Un fragmento final desconocido puede contener información relevante del set cuyo significado no está determinado.",
+    "condiciones": "Texto final no reconocido.",
+    "consecuencia": "Revisión de todos; no ampliar catálogo de acabados."
+   }
+  },
+  "E01.02.d": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "GR / GR. seguido de 2, 5 u 8 tambien puede ser un grado SAE: es ambiguo y no se extrae",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Ambigüedad de GR seguido de número",
+    "definicion": "GR o GR. seguido de 2, 5 u 8 puede representar un grado SAE y tiene interpretación ambigua.",
+    "condiciones": "Expresión indicada.",
+    "consecuencia": "No extraer como calidad."
+   }
+  },
+  "INC_DESCRIPCION_COLUMNA": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "La descripcion y la columna dan valores distintos del mismo atributo para el mismo componente: solo manda la linea a revision, nunca corrige",
+   "origen": "Diseño propio",
+   "principal": "E04",
+   "editorial": {
+    "naturaleza": "Incidencia",
+    "titulo": "Discrepancia entre fuentes",
+    "definicion": "Descripción y columna contienen valores distintos del mismo atributo para el mismo componente.",
+    "condiciones": "Discrepancia identificada.",
+    "consecuencia": "Revisión de la línea sin corregir."
+   }
+  },
+  "V02.03.a": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Nombre compatible con la norma: superada",
+   "origen": "Diseño propio",
+   "catalogos": [
+    "TEC_TIPO_POR_NORMA"
+   ],
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Tipo compatible con norma",
+    "definicion": "El tipo de componente está contemplado por la norma según la base técnica.",
+    "condiciones": "Nombre y norma conocidos.",
+    "consecuencia": "Superar comprobación."
+   }
+  },
+  "V02.03.b": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Nombre incompatible con una norma de la base de conocimiento (incompatibilidad demostrada) -> revision",
+   "origen": "Diseño propio",
+   "catalogos": [
+    "TEC_TIPO_POR_NORMA"
+   ],
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Tipo incompatible con norma",
+    "definicion": "El tipo de componente es incompatible con la norma según una restricción demostrada.",
+    "condiciones": "Nombre y norma conocidos.",
+    "consecuencia": "Revisión."
+   }
+  },
+  "I01.01.a": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Falta el nombre y la norma identifica un unico tipo de componente: se infiere el nombre (flag con su fuente)",
+   "origen": "Diseño propio",
+   "nivel": "E4",
+   "catalogos": [
+    "TEC_TIPO_POR_NORMA"
+   ],
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Tipo deducible desde norma",
+    "definicion": "Una norma puede identificar el tipo de componente si contempla un único tipo según la base técnica.",
+    "condiciones": "Nombre ausente y norma inequívoca.",
+    "consecuencia": "Inferir nombre y registrar fuente."
+   }
+  },
+  "I01.01.b": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Falta el nombre y la norma admite varios tipos de componente: sin desambiguacion inventada -> revision",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Norma con varios tipos posibles",
+    "definicion": "Una norma que admite varios tipos no identifica por sí sola el nombre del componente.",
+    "condiciones": "Nombre ausente y varios tipos posibles.",
+    "consecuencia": "Revisión sin elegir."
+   }
+  },
+  "V02.03.c": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Norma sin conocimiento suficiente en la base de conocimiento: 'no verificada' en la traza; sin motivo ni aviso",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Compatibilidad normativa no verificada",
+    "definicion": "La base técnica no contiene información suficiente para comprobar el tipo frente a la norma.",
+    "condiciones": "Conocimiento insuficiente.",
+    "consecuencia": "Registrar no verificada, sin motivo ni aviso."
+   }
+  },
+  "P01.01.a": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Discrepancia demostrada: se conservan nombre y norma sin corregir ninguno",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Conservación ante discrepancia",
+    "definicion": "Una incompatibilidad entre nombre y norma no permite determinar automáticamente cuál es incorrecto.",
+    "condiciones": "Discrepancia demostrada.",
+    "consecuencia": "Conservar ambos valores."
+   }
+  },
+  "INC_NOMBRE_NORMA_ORIGINAL": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "El nombre no es compatible con la norma tal como la escribe el MTO -> revision",
+   "origen": "Diseño propio",
+   "principal": "V02",
+   "editorial": {
+    "naturaleza": "Incidencia",
+    "titulo": "Incompatibilidad con norma original",
+    "definicion": "El tipo de componente indicado no es compatible con los tipos contemplados por la norma original escrita en el MTO.",
+    "condiciones": "Incompatibilidad demostrada.",
+    "consecuencia": "Revisión."
+   }
+  },
+  "INC_NOMBRE_NORMA_NORMALIZADA": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "El nombre no es compatible con la norma tras la normalizacion (solo si difiere de la original) -> revision",
+   "origen": "Diseño propio",
+   "principal": "V02",
+   "editorial": {
+    "naturaleza": "Incidencia",
+    "titulo": "Incompatibilidad con norma destino",
+    "definicion": "El tipo de componente no es compatible con la norma resultante de la normalización.",
+    "condiciones": "Norma destino distinta de la original e incompatibilidad demostrada.",
+    "consecuencia": "Revisión."
+   }
+  },
+  "E01.04.a": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Los descriptores de forma se conservan en la traza del componente; no cambian el nombre",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Conservación de descriptores de forma",
+    "definicion": "Las características de forma aportan información técnica adicional sin cambiar el nombre genérico del componente.",
+    "condiciones": "Descriptor identificado.",
+    "consecuencia": "Conservar en la traza."
+   }
+  },
+  "V02.04.a": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "La norma define una geometria incompatible con el descriptor (contradiccion demostrada) -> revision; ningun valor se corrige",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Compatibilidad entre forma y norma",
+    "definicion": "La geometría descrita debe ser compatible con la definida por la norma.",
+    "condiciones": "Contradicción demostrada.",
+    "consecuencia": "Revisión sin corregir valores."
+   }
+  },
+  "V02.04.b": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Descriptor o norma sin entrada en la base de conocimiento: 'no verificado' en la traza; sin motivo ni aviso",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Geometría no verificada",
+    "definicion": "La base técnica no permite comprobar la geometría cuando falta una entrada de descriptor o norma.",
+    "condiciones": "Conocimiento insuficiente.",
+    "consecuencia": "Registrar no verificado sin motivo ni aviso."
+   }
+  },
+  "V02.04.c": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Comparacion descriptor <-> norma respaldada por la cita de la norma que define la geometria",
+   "origen": "Diseño propio",
+   "clasificacion": {
+    "tipo_fuente": "DISENO_PROPIO",
+    "referencia": "Salvaguarda: exige respaldo normativo para comparar geometría"
+   },
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Fundamento normativo de geometría",
+    "definicion": "La comparación de forma y norma requiere una referencia normativa que defina la geometría.",
+    "condiciones": "Validación geométrica.",
+    "consecuencia": "Registrar cita de la norma."
+   }
+  },
+  "E01.04.b": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Las frases compuestas se reconocen antes que sus palabras sueltas ('hex socket', 'hexagono interior' -> Allen)",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Reconocimiento de expresiones compuestas",
+    "definicion": "Una expresión de forma compuesta puede tener un significado distinto de sus palabras aisladas.",
+    "condiciones": "Ej. hex socket o hexágono interior.",
+    "consecuencia": "Reconocer primero la expresión compuesta como Allen."
+   }
+  },
+  "INC_DESCRIPTOR_NORMA": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "El descriptor de forma no es compatible con la geometria que define la norma -> revision",
+   "origen": "Diseño propio",
+   "principal": "V02",
+   "editorial": {
+    "naturaleza": "Incidencia",
+    "titulo": "Geometría incompatible con norma",
+    "definicion": "La forma descrita no coincide con la geometría definida por la norma.",
+    "condiciones": "Incompatibilidad demostrada.",
+    "consecuencia": "Revisión."
+   }
+  },
+  "INC_NORMA_PASO": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Norma de paso grueso con una medida de paso fino -> revision",
+   "origen": "Diseño propio",
+   "principal": "V02",
+   "clasificacion": {
+    "tipo_fuente": "NORMA_TECNICA",
+    "referencia": "ISO 261; ISO 4014/4017/4032 frente a ISO 8765/8676/8673"
+   },
+   "catalogos": [
+    "TEC_RESTRICCIONES_NORMAS"
+   ],
+   "editorial": {
+    "naturaleza": "Incidencia",
+    "titulo": "Paso fino con norma de paso grueso",
+    "definicion": "La norma de la pieza es de paso grueso y la medida escrita es de paso fino: corresponde otra norma.",
+    "condiciones": "ISO 4014, ISO 4017 o ISO 4032 con una medida métrica de paso fino escrita.",
+    "consecuencia": "Revisión."
+   }
+  },
+  "I01.06": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Material no inferido (I01.02.b / I01.02.c) de una calidad involucrada en una incoherencia: queda vacio con FALTA_DATO_MTO:material; la incoherencia se mantiene",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Calidad incoherente como evidencia",
+    "definicion": "Una calidad involucrada en una incoherencia no es evidencia válida para inferir material.",
+    "condiciones": "Inferencia I01.02.b / I01.02.c desde calidad incoherente.",
+    "consecuencia": "Dejar material vacío, registrar falta de dato y mantener incoherencia."
+   }
+  },
+  "E04.02.b": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Un limite de segmento del LLM cae dentro de un token o de un valor reconocido (p. ej. entre '1' y '1/8\"') -> segmentacion no confiable -> revision",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Salvaguarda",
+    "titulo": "Integridad de los cortes de texto",
+    "definicion": "Un límite de segmento dentro de un término o valor reconocido no constituye una separación fiable.",
+    "condiciones": "Corte propuesto por LLM dentro de un valor, como 1 1/8 pulgadas.",
+    "consecuencia": "Revisión por segmentación no fiable."
+   }
+  },
+  "E04.02.c": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Texto tecnico fuera de los trozos del LLM (no es conector, puntuacion ni espacio) -> segmentacion no confiable -> revision",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Salvaguarda",
+    "titulo": "Cobertura del texto técnico",
+    "definicion": "El texto técnico relevante debe quedar dentro de los fragmentos identificados por el LLM.",
+    "condiciones": "Texto técnico fuera de fragmentos, excluyendo conectores, puntuación y espacios.",
+    "consecuencia": "Revisión por segmentación no fiable."
+   }
+  },
+  "V02.05.a": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Los componentes de una misma fila del MTO se validan tambien juntos: una incoherencia de set envia a revision todos los componentes de la fila",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Coherencia conjunta de una fila",
+    "definicion": "Los componentes de una fila también deben cumplir las restricciones de compatibilidad del conjunto.",
+    "condiciones": "Incoherencia de set.",
+    "consecuencia": "Revisión de todos los componentes de la fila."
+   }
+  },
+  "V02.05.b": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Todos los componentes del set con medida se comparan entre si (tambien sin principal o con varios principales): mismo sistema (metrico o pulgadas) y mismo diametro; si dos escriben el paso, tambien debe coincidir. Sin medida en alguno: no verificado",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Compatibilidad de medidas del conjunto",
+    "definicion": "Las medidas nominales del conjunto deben coincidir en sistema y diámetro, y en paso cuando ambos lo indican.",
+    "condiciones": "Comparar componentes con medida, incluso sin principal o con varios principales.",
+    "consecuencia": "Registrar incompatibilidad si discrepan; no verificado si falta medida."
+   }
+  },
+  "E03.02.d": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Un grupo de la columna MATERIAL que encaja con mas de un componente no se asigna a ninguno. Un candidato que escribe ese atributo se compara con la columna como en E04.01; los candidatos sin valor propio van a revision (alcance de columna ambiguo)",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Grupo de columna con varios destinatarios",
+    "definicion": "Un grupo MATERIAL compatible con varios componentes no identifica un destinatario único.",
+    "condiciones": "Varios candidatos.",
+    "consecuencia": "No asignar; comparar valores propios según E04.01 y revisar candidatos sin valor propio."
+   }
+  },
+  "H01.01.h": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Al editar una linea se re-verifica el set completo; los valores extrapolados se recalculan, los escritos en el MTO o por una persona no se cambian",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Revalidación de un conjunto editado",
+    "definicion": "Las medidas extrapoladas dependen de su origen; los valores explícitos y humanos se conservan.",
+    "condiciones": "Edición de una línea.",
+    "consecuencia": "Revalidar todo el set y recalcular extrapolaciones."
+   }
+  },
+  "H03.02": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Una persona puede validar una linea reconociendo la incoherencia de set: pasa a resuelta de forma manual, con la incoherencia reconocida en la traza",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Excepción técnica autorizada",
+    "definicion": "Un comprador autorizado acepta expresamente una incoherencia sin corregirla; se conservan el diagnóstico y la especificación original.",
+    "condiciones": "Reconocimiento de la incoherencia, quién autoriza y justificación.",
+    "consecuencia": "Resuelta en modalidad manual excepcional, exportable e identificada; caduca si cambia la especificación aceptada."
+   }
+  },
+  "H01.02": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Revision del set junta: los componentes de un mismo set (misma fila del MTO) aparecen juntos al revisar y validar; se ve el set completo, el componente que rompe la coherencia y se acepta o corrige desde ahi",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Revisión conjunta del set",
+    "definicion": "La revisión de componentes relacionados requiere visibilidad del conjunto y del elemento que rompe su coherencia.",
+    "condiciones": "Revisión o validación de un set.",
+    "consecuencia": "Mostrar componentes juntos y permitir aceptar o corregir."
+   }
+  },
+  "D01.03": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "El set tiene estado propio: RESUELTO solo si todos sus componentes estan RESUELTA (automatica, validada o aceptada en set); si no, EN_REVISION. Un componente resuelto de un set en revision conserva su estado, pero el set no se exporta a la RFQ hasta que este resuelto. Los KPI por linea no cambian",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Estado y disponibilidad del set",
+    "definicion": "Un set se considera resuelto únicamente cuando todos sus componentes están resueltos, incluso por aceptación humana.",
+    "condiciones": "Evaluación del estado del conjunto.",
+    "consecuencia": "Retener exportación hasta resolución completa; conservar estados y KPI individuales."
+   }
+  },
+  "S01.02": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Un set con dos o mas elementos principales (tornillo, esparrago o varilla) se divide en subsets: cada principal con los secundarios que le siguen en la descripcion; la medida se extrapola y se compara dentro de cada subset. Solo si la composicion es ambigua (un secundario no se puede atribuir a un unico principal, su medida o multiplicidad obligarian a elegir entre principales, o la columna MATERIAL trae un unico atributo o grupo para varios principales) van todos sus componentes a revision con FALTA_DATO_MTO:set. Se resuelve aceptando o corrigiendo el set (H03.02)",
+   "origen": "Diseño propio",
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Conjuntos con varios principales",
+    "definicion": "Cada principal y los secundarios que le siguen forman un subconjunto, salvo que su atribución sea ambigua.",
+    "condiciones": "Dos o más tornillos, espárragos o varillas; comprobar medida, multiplicidad y grupos MATERIAL.",
+    "consecuencia": "Extrapolar y comparar por subset; si hay ambigüedad, revisar todo con FALTA_DATO_MTO:set; aceptar o corregir según H03.02."
+   }
+  },
+  "INC_SET_MEDIDA": {
+   "fuente": "DISENO_PROPIO",
+   "texto": "Las medidas nominales de los componentes del set no coinciden entre si -> revision de todo el set; ningun valor se corrige",
+   "origen": "Diseño propio",
+   "principal": "V02",
+   "editorial": {
+    "naturaleza": "Incidencia",
+    "titulo": "Medidas incompatibles en el conjunto",
+    "definicion": "Las medidas nominales de los componentes del set no coinciden.",
+    "condiciones": "Discrepancia dimensional del set.",
+    "consecuencia": "Revisión de todo el set sin corregir valores."
+   }
+  },
+  "HYP01": {
+   "principal": "I03",
+   "ficha": {
+    "titulo": "Componente en singular sin número",
+    "premisa": "Un componente mencionado en singular y sin número («WITH NUT») es una unidad por set.",
+    "condiciones": "Componente secundario en singular, sin multiplicidad escrita. «WITH NUTS» (plural) no la usa.",
+    "justificacion": "Convención lingüística: el singular indica una unidad.",
+    "riesgo": "Que el MTO omita el número aunque se pidan dos (p. ej. doble tuerca).",
+    "confirmacion": "Aceptada por el equipo; no confirmada por el cliente"
+   },
+   "editorial": {
+    "naturaleza": "Hipótesis",
+    "titulo": "Una unidad por mención singular",
+    "definicion": "Se interpreta un componente singular sin número como una unidad por conjunto.",
+    "condiciones": "I03.01.c; hipótesis E5 aceptada en el diseño.",
+    "consecuencia": "Aplicar en S1, S2 y S3."
+   }
+  },
+  "HYP02": {
+   "principal": "I01",
+   "ficha": {
+    "titulo": "Longitud sin unidad con medida métrica",
+    "premisa": "Una longitud sin unidad junto a una medida métrica está en milímetros.",
+    "condiciones": "Medida métrica (M…) y longitud numérica sin unidad.",
+    "justificacion": "Convención de la designación métrica: las longitudes se expresan en mm.",
+    "riesgo": "Bajo: una longitud métrica en otra unidad sería atípica.",
+    "confirmacion": "Pendiente del cliente"
+   },
+   "editorial": {
+    "naturaleza": "Hipótesis",
+    "titulo": "Milímetros con medida métrica",
+    "definicion": "Se interpreta una longitud sin unidad junto a una medida métrica como milímetros.",
+    "condiciones": "I01.04.a; hipótesis E5.",
+    "consecuencia": "Aplicar en S2 y S3."
+   }
+  },
+  "HYP03": {
+   "principal": "E03",
+   "ficha": {
+    "titulo": "Medida de la columna MEDIDA en un set",
+    "premisa": "La medida aislada de la columna MEDIDA pertenece al componente principal del set.",
+    "condiciones": "Fila de set; una sola medida en la columna y ningún componente que la escriba.",
+    "justificacion": "El principal es el que define la medida del set; el resto la comparte (I02.01.a).",
+    "riesgo": "Que la medida de la columna sea la de un secundario.",
+    "confirmacion": "Pendiente del cliente"
+   },
+   "editorial": {
+    "naturaleza": "Hipótesis",
+    "titulo": "Medida aislada de columna MEDIDA",
+    "definicion": "Se supone que la medida aislada de la columna MEDIDA pertenece al componente principal.",
+    "condiciones": "E03.02.b; hipótesis E5.",
+    "consecuencia": "Aplicar en S2 y S3."
+   }
+  },
+  "HYP04": {
+   "principal": "I01",
+   "ficha": {
+    "titulo": "Longitud sin unidad con medida imperial",
+    "premisa": "Una longitud sin unidad mayor que 40 junto a una medida imperial está en milímetros.",
+    "condiciones": "Medida en pulgadas, longitud sin unidad y valor mayor que 40.",
+    "justificacion": "Plausibilidad dimensional: más de 40 pulgadas (≈1 m) es raro en tornillería.",
+    "riesgo": "Interpretar como mm una longitud que sí estaba en pulgadas.",
+    "confirmacion": "Pendiente del cliente; umbral de 40 sin justificación documental"
+   },
+   "editorial": {
+    "naturaleza": "Hipótesis",
+    "titulo": "Milímetros con medida imperial (más de 40)",
+    "definicion": "Se supone que una longitud sin unidad superior a 40 junto a una medida imperial está en milímetros.",
+    "condiciones": "I01.04.b; hipótesis E5.",
+    "consecuencia": "Aplicar en S2 y S3."
+   }
+  },
+  "HYP05": {
+   "principal": "E01",
+   "ficha": {
+    "titulo": "Fracción mixta separada por espacio",
+    "premisa": "Un entero y una fracción en pulgadas separados por espacio («1 1/8\"») son una sola medida: «1-1/8\"».",
+    "condiciones": "Medida o longitud en pulgadas escrita con el entero y la fracción separados por espacio.",
+    "justificacion": "Es la forma habitual de escribir una fracción mixta; la notación con guion es la de los catálogos ASME.",
+    "riesgo": "Bajo: que el espacio separe dos valores distintos (un entero y una fracción sueltos).",
+    "confirmacion": "Pendiente del cliente"
+   },
+   "editorial": {
+    "naturaleza": "Hipótesis",
+    "titulo": "Fracción mixta con guion",
+    "definicion": "Se interpreta «1 1/8\"» como la fracción mixta «1-1/8\"».",
+    "condiciones": "E01.01.b; hipótesis E5.",
+    "consecuencia": "Aplicar en S2 y S3."
+   }
+  },
+  "HYP06": {
+   "principal": "E03",
+   "ficha": {
+    "titulo": "Calidad de la columna MATERIAL en un set",
+    "premisa": "La calidad aislada de la columna MATERIAL (y el material que se deduce de ella) pertenece al principal del set.",
+    "condiciones": "Fila de set; una sola calidad en la columna MATERIAL sin norma que la asocie a un componente.",
+    "justificacion": "Habitualmente la columna describe el elemento principal.",
+    "riesgo": "Asignar al tornillo la calidad que era de la tuerca o de la arandela.",
+    "confirmacion": "Pendiente del cliente"
+   },
+   "editorial": {
+    "naturaleza": "Hipótesis",
+    "titulo": "Calidad aislada de columna MATERIAL",
+    "definicion": "Se supone que la calidad aislada de MATERIAL y su material deducido pertenecen al principal.",
+    "condiciones": "E03.02.a; hipótesis E6.",
+    "consecuencia": "Aplicar en S3."
+   }
+  },
+  "E04.02.a": {
+   "fuente": "SISTEMA",
+   "texto": "Fragmento localizado por el LLM, verificado como literal de la fila y normalizado por tablas",
+   "editorial": {
+    "naturaleza": "Traza / salvaguarda",
+    "titulo": "Verificación de fragmentos propuestos",
+    "definicion": "Un fragmento localizado por el LLM debe corresponder literalmente al texto de la fila.",
+    "condiciones": "Fragmento propuesto por LLM.",
+    "consecuencia": "Verificar literalidad y normalizar mediante tablas."
+   }
+  },
+  "E05.03.a": {
+   "fuente": "SISTEMA",
+   "texto": "Sin coma entre el ultimo elemento y el modificador no se sabe si es del conjunto o de ese elemento: no se adivina -> revision",
+   "editorial": {
+    "naturaleza": "Salvaguarda",
+    "titulo": "Modificador de alcance indeterminado",
+    "definicion": "Sin coma entre el último elemento y el modificador, se considera indeterminado si este se refiere al elemento o al conjunto.",
+    "condiciones": "Modificador sin separación indicada.",
+    "consecuencia": "No adivinar; revisión."
+   }
+  },
+  "S01.03": {
+   "fuente": "SISTEMA",
+   "texto": "La fila no se sabe segmentar en elementos -> revision",
+   "editorial": {
+    "naturaleza": "Salvaguarda",
+    "titulo": "Composición no identificada con fiabilidad",
+    "definicion": "La descripción no permite separar con seguridad los elementos de la fila.",
+    "condiciones": "Segmentación indeterminada.",
+    "consecuencia": "Revisión."
+   }
+  },
+  "P02.01.a": {
+   "emitida": false,
+   "clasificacion": {
+    "tipo_fuente": "CLIENTE",
+    "referencia": "Reglas de tornillería §1 (el flujo)"
+   },
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Nada por lo más probable",
+    "definicion": "Un atributo que el MTO no escribe no se rellena con el valor más probable.",
+    "condiciones": "Atributo ausente en el MTO.",
+    "consecuencia": "No completar por probabilidad; solo con evidencia o conocimiento autorizado.",
+    "texto": "Se extrae lo que aparece; lo que no aparece no se rellena con el valor más probable"
+   }
+  },
+  "P02.01.b": {
+   "emitida": false,
+   "clasificacion": {
+    "tipo_fuente": "CLIENTE",
+    "referencia": "Reglas de tornillería §10"
+   },
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Si no está en las reglas, no se decide",
+    "definicion": "El sistema solo resuelve lo que cubren las reglas del cliente o el conocimiento autorizado.",
+    "condiciones": "Caso no contemplado por ninguna regla.",
+    "consecuencia": "Enviar a revisión en lugar de decidir.",
+    "texto": "Lo que las reglas no deciden va a revisión"
+   }
+  },
+  "P03.01": {
+   "emitida": false,
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Se señala, no se corrige",
+    "definicion": "Una incoherencia entre datos del MTO se señala; el sistema no elige cuál de los valores es el correcto.",
+    "condiciones": "Contradicción demostrada entre valores.",
+    "consecuencia": "Registrar la incoherencia, conservar los valores y enviar a revisión.",
+    "texto": "Las incoherencias se señalan y no se corrigen automáticamente"
+   }
+  },
+  "E01.03": {
+   "emitida": false,
+   "clasificacion": {
+    "tipo_fuente": "CLIENTE",
+    "referencia": "Reglas de tornillería §8"
+   },
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Formatos de norma reconocidos",
+    "definicion": "Las normas se reconocen en los formatos esperables: DIN, DIN EN, ISO, ASME, ASTM y MSS SP.",
+    "condiciones": "Norma escrita en la descripción o en una columna.",
+    "consecuencia": "Extraer la norma en formato canónico.",
+    "texto": "Formatos de norma reconocidos por la tabla de normalización"
+   }
+  },
+  "E02.01.b": {
+   "emitida": false,
+   "clasificacion": {
+    "tipo_fuente": "CLIENTE",
+    "referencia": "Reglas de tornillería §4"
+   },
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "La columna MATERIAL puede contener otros datos",
+    "definicion": "La columna MATERIAL puede traer calidades o normas en lugar de un material; su contenido se interpreta por lo que dice, no por el encabezado.",
+    "condiciones": "Dato en la columna MATERIAL.",
+    "consecuencia": "Identificar el atributo real del dato (E02.01.a).",
+    "texto": "La columna MATERIAL puede contener calidad o norma"
+   }
+  },
+  "N01.01.b": {
+   "emitida": false,
+   "clasificacion": {
+    "tipo_fuente": "CLIENTE",
+    "referencia": "Reglas de tornillería §3"
+   },
+   "catalogos": [
+    "CAT_NOMBRES"
+   ],
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Nombres sin subtipos",
+    "definicion": "El catálogo no distingue subtipos: un tornillo Allen y uno hexagonal son los dos TORNILLO; lo que los diferencia es la norma.",
+    "condiciones": "Nombre reconocido.",
+    "consecuencia": "Asignar el tipo genérico; el subtipo queda definido por la norma y la forma se conserva como descriptor.",
+    "texto": "El nombre es el tipo genérico, sin subtipos"
+   }
+  },
+  "N02.01.c": {
+   "emitida": false,
+   "clasificacion": {
+    "tipo_fuente": "CLIENTE",
+    "referencia": "Reglas de tornillería §8"
+   },
+   "catalogos": [
+    "CAT_NORMAS_CLIENTE"
+   ],
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Norma sin equivalente",
+    "definicion": "Una norma DIN que no figura en la tabla del cliente se conserva tal cual.",
+    "condiciones": "Norma DIN sin correspondencia en la tabla.",
+    "consecuencia": "Conservar la norma original.",
+    "texto": "DIN sin equivalente en la tabla se conserva"
+   }
+  },
+  "N03.01.b": {
+   "emitida": false,
+   "clasificacion": {
+    "tipo_fuente": "CLIENTE",
+    "referencia": "Reglas de tornillería §5"
+   },
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Catálogo de calidades",
+    "definicion": "Las calidades válidas son las del catálogo del cliente, más las externas marcadas explícitamente.",
+    "condiciones": "Calidad identificada.",
+    "consecuencia": "Validar la calidad contra el catálogo.",
+    "texto": "Catálogo de calidades del cliente"
+   }
+  },
+  "V02.02.e": {
+   "emitida": false,
+   "clasificacion": {
+    "tipo_fuente": "CLIENTE",
+    "referencia": "Reglas de tornillería §5"
+   },
+   "conocimiento": true,
+   "catalogos": [
+    "CAT_GRUPOS_CALIDAD",
+    "TEC_COMPAT_CALIDAD_TIPO"
+   ],
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Clases 8 y 10 solo en tuercas",
+    "definicion": "Las clases 8 y 10 del catálogo del cliente solo aplican a tuercas.",
+    "condiciones": "Clase 8 o 10 en un componente.",
+    "consecuencia": "Si el componente no es una tuerca, registrar incoherencia.",
+    "texto": "8 y 10 solo aplican a tuercas"
+   }
+  },
+  "V01.01.d": {
+   "emitida": false,
+   "editorial": {
+    "naturaleza": "Salvaguarda",
+    "titulo": "Un obligatorio vacío nunca resuelve",
+    "definicion": "Una línea con un atributo obligatorio vacío no puede quedar resuelta.",
+    "condiciones": "Atributo obligatorio sin valor.",
+    "consecuencia": "Enviar a revisión, aunque ninguna otra regla lo haya hecho.",
+    "texto": "Obligatorio vacío nunca resuelve"
+   }
+  },
+  "V02.01.a": {
+   "emitida": false,
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Matriz de coherencias",
+    "definicion": "Las comprobaciones de coherencia entre atributos forman una matriz común que se amplía con nuevas restricciones sin crear reglas nuevas.",
+    "condiciones": "Atributos determinados.",
+    "consecuencia": "Aplicar todas las restricciones aplicables.",
+    "texto": "Matriz de coherencias ampliable"
+   }
+  },
+  "V02.01.b": {
+   "emitida": false,
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Desconocido no es incompatible",
+    "definicion": "Que la base de conocimiento no conozca una combinación no la convierte en incompatible.",
+    "condiciones": "Combinación sin conocimiento en la base.",
+    "consecuencia": "No declarar incoherencia; registrar «no verificado» en la traza.",
+    "texto": "Desconocido no es incompatible"
+   }
+  },
+  "D01.01.a": {
+   "emitida": false,
+   "clasificacion": {
+    "tipo_fuente": "CLIENTE",
+    "referencia": "Reglas de tornillería §1 (el flujo)"
+   },
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Extraer, normalizar y resolver",
+    "definicion": "Cada atributo pasa por extracción, normalización y resolución.",
+    "condiciones": "Toda línea.",
+    "consecuencia": "La línea queda resuelta o en revisión.",
+    "texto": "Flujo: extracción → normalización → resolución"
+   }
+  },
+  "D02.01": {
+   "emitida": false,
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Los avisos no cambian el estado",
+    "definicion": "Un aviso informa de una diferencia no bloqueante; no envía la línea a revisión.",
+    "condiciones": "Diferencia técnica no bloqueante.",
+    "consecuencia": "Mostrar el aviso sin cambiar el estado de la línea.",
+    "texto": "Los avisos no cambian el estado"
+   }
+  },
+  "D02.02": {
+   "emitida": false,
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "La ambigüedad compartida afecta a todos",
+    "definicion": "Si un dato ambiguo puede pertenecer a varios componentes del set, la ambigüedad afecta a todos ellos.",
+    "condiciones": "Dato de alcance compartido sin destinatario claro.",
+    "consecuencia": "Enviar a revisión todos los componentes afectados.",
+    "texto": "La ambigüedad compartida arrastra a los componentes afectados"
+   }
+  },
+  "H01.01.a": {
+   "emitida": false,
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Cada edición vuelve a pasar el proceso",
+    "definicion": "Tras cada edición se recalcula la línea completa sobre sus valores actuales.",
+    "condiciones": "Edición de una línea.",
+    "consecuencia": "Normalizar, validar y decidir de nuevo.",
+    "texto": "Toda edición re-verifica la línea"
+   }
+  },
+  "H01.01.b": {
+   "emitida": false,
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Lo editado se normaliza igual",
+    "definicion": "El valor introducido por una persona se normaliza con las mismas tablas que el del MTO.",
+    "condiciones": "Valor editado.",
+    "consecuencia": "Normalizar el valor y conservar el escrito como original.",
+    "texto": "El valor humano se normaliza con las mismas tablas"
+   }
+  },
+  "H01.01.c": {
+   "emitida": false,
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Valor editado fuera de catálogo",
+    "definicion": "Un nombre, calidad o acabado editado que ninguna tabla reconoce no puede resolverse automáticamente.",
+    "condiciones": "Valor editado no reconocido.",
+    "consecuencia": "Enviar a revisión como valor fuera de catálogo.",
+    "texto": "Fuera de catálogo → revisión"
+   }
+  },
+  "H01.01.d": {
+   "emitida": false,
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Avisos de norma recalculados",
+    "definicion": "Las equivalencias normativas se comprueban otra vez con la norma editada.",
+    "condiciones": "Edición de la norma.",
+    "consecuencia": "Sustituir los avisos y bloqueos anteriores.",
+    "texto": "Avisos y bloqueos de norma recalculados"
+   }
+  },
+  "H01.01.e": {
+   "emitida": false,
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Coherencias sobre los valores nuevos",
+    "definicion": "Las restricciones técnicas se comprueban sobre los valores editados.",
+    "condiciones": "Edición de una línea.",
+    "consecuencia": "Registrar las incoherencias nuevas.",
+    "texto": "Coherencias sobre los valores nuevos"
+   }
+  },
+  "H01.01.f": {
+   "emitida": false,
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Las inferencias siguen a su evidencia",
+    "definicion": "Un valor deducido se recalcula cuando cambia la evidencia de la que salió.",
+    "condiciones": "Cambio de un valor que sirvió para deducir otro.",
+    "consecuencia": "Recalcular la inferencia; nunca sustituir un valor humano.",
+    "texto": "Las inferencias siguen a su evidencia"
+   }
+  },
+  "H01.01.g": {
+   "emitida": false,
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Validar también re-verifica",
+    "definicion": "Antes de validar una línea se re-verifica.",
+    "condiciones": "Validación humana.",
+    "consecuencia": "Una incoherencia nueva no reconocida impide validar.",
+    "texto": "Validar también re-verifica"
+   }
+  },
+  "H02.01": {
+   "emitida": false,
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Lo humano no se corrige",
+    "definicion": "Ni la normalización ni las coherencias cambian el significado de un valor introducido por una persona.",
+    "condiciones": "Valor humano.",
+    "consecuencia": "Solo se ajusta su formato canónico; una incoherencia se señala.",
+    "texto": "Lo humano no se corrige"
+   }
+  },
+  "H03.03": {
+   "emitida": false,
+   "editorial": {
+    "naturaleza": "Criterio",
+    "titulo": "Aceptación de una hipótesis por el cliente",
+    "definicion": "Solo el responsable del cliente acepta o revoca una hipótesis, para todo el cliente; confirmar un valor concreto en un MTO no confirma la hipótesis.",
+    "condiciones": "Decisión formal con responsable, justificación y condiciones de aplicación.",
+    "consecuencia": "La hipótesis pasa a convención del cliente (E3) en los tres sistemas; revocarla devuelve el comportamiento anterior.",
+    "texto": "Hipótesis aceptadas o revocadas a nivel de cliente, con historial"
+   }
+  }
+ }
+}

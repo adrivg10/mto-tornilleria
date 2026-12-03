@@ -1,0 +1,143 @@
+{
+ "descripcion": "Validacion de la equivalencia normativa tras normalizar DIN -> ISO (V03.01). Cada entrada cita su fuente (norma y clausula o tabla); una pareja sin entrada no es incompatible: solo deja una nota en la traza.",
+ "fuente": {
+  "tipo": "NORMA_TECNICA",
+  "referencia": "Normas DIN / ISO citadas en cada entrada"
+ },
+ "erroneas": [
+  {
+   "original": "DIN 961",
+   "destino": "ISO 1665",
+   "correcta": "ISO 8676",
+   "cita": "El equivalente de DIN 961 es ISO 8676; la tabla del cliente (ISO 1665) requiere autorizacion para corregirse"
+  },
+  {
+   "original": "DIN 936",
+   "destino": "ISO 4035",
+   "correcta": "ninguna directa (en paso fino, la más próxima es ISO 8675)",
+   "cita": "DIN 936 -> ISO 4035 no es equivalente: ISO 4035 corresponde a DIN 439-2 y DIN 936 tiene otra altura; la tabla del cliente requiere autorizacion para corregirse"
+  }
+ ],
+ "condicionadas_paso": [
+  {
+   "original": "DIN 931",
+   "destino": "ISO 4014",
+   "paso_fino": "ISO 8765",
+   "cita": "DIN 931 -> ISO 4014 solo con paso grueso; paso fino ISO 8765 (ISO 261)"
+  },
+  {
+   "original": "DIN 933",
+   "destino": "ISO 4017",
+   "paso_fino": "ISO 8676",
+   "cita": "DIN 933 -> ISO 4017 solo con paso grueso; paso fino ISO 8676 (ISO 261)"
+  },
+  {
+   "original": "DIN 934",
+   "destino": "ISO 4032",
+   "paso_fino": "ISO 8673",
+   "cita": "DIN 934 -> ISO 4032 solo con paso grueso; paso fino ISO 8673 (ISO 261)"
+  }
+ ],
+ "dureza_iso_7089": {
+  "cita": "ISO 7089 define solo 200HV y 300HV"
+ },
+ "entrecaras": {
+  "tamanos_mm": {
+   "10": [
+    17,
+    16
+   ],
+   "12": [
+    19,
+    18
+   ],
+   "14": [
+    22,
+    21
+   ],
+   "22": [
+    32,
+    34
+   ]
+  },
+  "pares": [
+   {
+    "original": "DIN 931",
+    "destino": "ISO 4014",
+    "cita": "Entrecaras: DIN 931 -> ISO 4014, tabla de entrecaras (M10, M12, M14, M22)"
+   },
+   {
+    "original": "DIN 933",
+    "destino": "ISO 4017",
+    "cita": "Entrecaras: DIN 933 -> ISO 4017, tabla de entrecaras (M10, M12, M14, M22)"
+   },
+   {
+    "original": "DIN 934",
+    "destino": "ISO 4032",
+    "cita": "Entrecaras: DIN 934 -> ISO 4032, tabla de entrecaras (M10, M12, M14, M22)"
+   },
+   {
+    "original": "DIN 985",
+    "destino": "ISO 10511",
+    "cita": "Entrecaras: DIN 985 -> ISO 10511, tabla de entrecaras (M10, M12, M14, M22)"
+   },
+   {
+    "original": "DIN 960",
+    "destino": "ISO 8765",
+    "cita": "Entrecaras: DIN 960 -> ISO 8765, tabla de entrecaras (M10, M12, M14, M22)"
+   },
+   {
+    "original": "DIN 980",
+    "destino": "ISO 7042",
+    "cita": "Entrecaras: DIN 980 -> ISO 7042, tabla de entrecaras (M10, M12, M14, M22)"
+   },
+   {
+    "original": "DIN 982",
+    "destino": "ISO 7040",
+    "cita": "Entrecaras: DIN 982 -> ISO 7040, tabla de entrecaras (M10, M12, M14, M22)"
+   },
+   {
+    "original": "DIN 6923",
+    "destino": "EN 1661",
+    "tamanos_mm": {
+     "10": [
+      15,
+      16
+     ]
+    },
+    "cita": "Entrecaras: DIN 6923 -> EN 1661, solo M10 (15 -> 16 mm)"
+   }
+  ]
+ },
+ "altura_tuerca": [
+  {
+   "original": "DIN 934",
+   "destino": "ISO 4032",
+   "cita": "Altura de tuerca: DIN 934 (m ~ 0,8d) -> ISO 4032 (m mayor; M16 13 -> 14,8 mm)"
+  }
+ ],
+ "sin_incidencias": [],
+ "no_contemplado": [],
+ "dimensiones_arandela": {
+  "desde_mm": 39,
+  "pares": [
+   {
+    "original": "DIN 125",
+    "destino": "ISO 7089"
+   },
+   {
+    "original": "DIN 125 A",
+    "destino": "ISO 7089"
+   }
+  ],
+  "cita": "Arandelas: DIN 125 -> ISO 7089 iguales hasta M36; desde M39 cambian el diametro interior (p. ej. M42: 43 -> 45 mm) y, en algunas medidas, el espesor"
+ },
+ "normas_paso_grueso": {
+  "cita": "ISO 4014, ISO 4017 e ISO 4032 son de paso grueso (ISO 261); con paso fino corresponden ISO 8765, ISO 8676 e ISO 8673",
+  "normas": {
+   "ISO 4014": "ISO 8765",
+   "ISO 4017": "ISO 8676",
+   "ISO 4032": "ISO 8673"
+  }
+ }
+}

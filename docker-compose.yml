@@ -1,0 +1,42 @@
+# MTO tornilleria en contenedores aislados.
+#   docker compose up -d --build                 -> interfaz en http://localhost:8080
+name: mto-tornilleria
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+      target: api
+    image: mto-tornilleria/api:latest
+    environment:
+      MTO_DATA_DIR: /data
+      MTO_LLM: "${MTO_LLM:-off}"            # el respaldo LLM necesita el CLI `claude`, que no va en la imagen
+    volumes:
+      - mto-datos:/data
+    networks: [interna]
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+    image: mto-tornilleria/web:latest
+    ports:
+      - "${MTO_PUERTO:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [interna]
+    restart: unless-stopped
+
+volumes:
+  mto-datos:
+
+networks:
+  interna:

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-pager MTO tornillería</title>
+<style>
+  :root { --tinta: #1b2430; --suave: #5b6675; --linea: #d6dce4; --fondo: #f4f6f9; --acento: #155e6e; --ok: #1d6b3a; --mal: #a0302a; --aviso: #8a5a00; }
+  @page { size: A4; margin: 11mm 12mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: var(--tinta); font: 9pt/1.38 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+  main { max-width: 186mm; margin: 0 auto; padding: 10px 0; }
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 2px solid var(--acento); padding-bottom: 4px; margin-bottom: 6px; }
+  header h1 { font-size: 14pt; margin: 0; color: var(--acento); }
+  header p { margin: 0; color: var(--suave); font-size: 8pt; }
+  h2 { font-size: 10.5pt; margin: 10px 0 3px; color: var(--acento); break-after: avoid; }
+  h2 span { color: var(--suave); font-weight: 400; font-size: 8.5pt; }
+  h3 { font-size: 9.2pt; margin: 6px 0 2px; break-after: avoid; }
+  p { margin: 2px 0 4px; }
+  ul { margin: 2px 0 4px; padding-left: 15px; } li { margin: 1.5px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 8px; font-size: 8.1pt; }
+  th, td { border-bottom: 1px solid var(--linea); padding: 2px 4px; text-align: left; vertical-align: top; }
+  th { background: var(--fondo); font-weight: 600; }
+  tr { break-inside: avoid; }
+  thead { display: table-header-group; }
+  thead tr { break-after: avoid; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  .kpi { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin: 10px 0 8px; }
+  .kpi div { border-left: 3px solid var(--acento); background: var(--fondo); padding: 3px 6px; font-size: 7.9pt; }
+  .kpi b { display: block; font-size: 8.4pt; }
+  .caja { background: var(--fondo); border-left: 3px solid var(--acento); padding: 4px 7px; margin: 4px 0; }
+  .ok { color: var(--ok); font-weight: 600; } .mal { color: var(--mal); font-weight: 600; } .av { color: var(--aviso); font-weight: 600; }
+  .suave { color: var(--suave); } small { font-size: 7.6pt; }
+  .dos { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 10px; }
+  .dos td:first-child { width: 46%; }
+  .junto { break-after: avoid; }
+  code { font-size: 7.8pt; background: var(--fondo); padding: 0 2px; }
+  @media screen { body { background: #e9edf2; } main { background: #fff; padding: 14mm 12mm; margin: 16px auto; box-shadow: 0 1px 6px rgba(0,0,0,.12); } }
+  @media (max-width: 720px) { .kpi { grid-template-columns: 1fr 1fr; } .dos { grid-template-columns: 1fr; } main { padding: 12px 16px; } header { display: block; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Normalización de MTO de tornillería · One-pager</h1>
+</header>
+
+<h2>1 · El problema y el KPI</h2>
+<p>Cada fila del MTO mezcla en texto libre un set (tornillo, tuerca, arandela) con atributos repartidos entre la descripción y las columnas. Hoy un comprador la convierte en líneas de compra normalizadas: <b>90 s por fila</b>, unas <b>100.000 filas por obra</b> (20.000 × 20 % de tornillería × 25 revisiones), unas <b>2.500 h</b>. Los dos errores no cuestan lo mismo: dar por buena una fila mal extraída (<b>error silencioso</b>) se descubre en obra, con semanas de retraso; mandar a revisión una fila correcta solo cuesta horas, salvo que la cola se llene de ruido y el comprador deje de mirarla.</p>
+<div class="kpi">
+  <div><b>1 · Automatización</b>Filas del MTO completas sin intervención</div>
+  <div><b>2 · Ahorro</b>€/obra: filas automatizadas + revisión asistida</div>
+  <div><b>3 · Eficiencia</b>€ por fila y latencia por fila</div>
+  <div><b>4 · Riesgo</b>Error silencioso sobre lo resuelto, frente a p*</div>
+  <div><b>5 · Beneficio ajustado</b>Ahorro − coste − errores × coste del error</div>
+</div>
+<p><b>KPI que propongo y dónde pongo el umbral.</b> Propongo el <b>beneficio ajustado al riesgo por obra</b>: el ahorro en horas de comprador menos el coste del sistema y el coste esperado de los errores silenciosos. Es el único de los cinco que pone los dos errores en la misma escala: una revisión de más resta ahorro y un error silencioso resta lo que cuesta. Se calcula por <b>fila completa</b>, porque una fila con una sola pieza pendiente la sigue revisando una persona.</p>
+<p>El umbral entre resuelta y revisión sale del propio KPI. Automatizar una fila en vez de mandarla a revisión asistida ahorra (45 − 5) s × 26,18 €/h ≈ <b>0,29 €</b> y cuesta en promedio p × L (tasa de error × coste medio de un error), así que compensa mientras <b>p &lt; p* = 0,29 € / L</b>. Como L lo conoce el cliente y yo no, no me comprometo con un porcentaje fijo sino con ese punto de equilibrio, aplicado en dos niveles: cada <b>línea</b> solo se resuelve si todos sus atributos salen de una regla, de una tabla del cliente o de una deducción técnica verificada, sin incoherencias; y cada <b>sistema o hipótesis</b> solo se activa si su tasa de error medida en sombra queda por debajo de p*.</p>
+<table>
+<thead><tr><th>Coste medio de un error (L)</th><th class="n">100 €</th><th class="n">1.000 €</th><th class="n">10.000 €</th></tr></thead>
+<tr><td>Tasa de error máxima admisible (p*)</td><td class="n">0,29 %</td><td class="n">0,029 %</td><td class="n">0,0029 %</td></tr>
+<tr><td>Líneas resueltas sin error en sombra para demostrarla (95 %)</td><td class="n">~1.000</td><td class="n">~10.000</td><td class="n">~100.000</td></tr>
+</table>
+<p><b>Contra qué mido.</b> Un gold de test que parte del <b>MTO proporcionado por el cliente</b> (<code>MTO_tornilleria.xlsx</code>: 29 líneas de 14 de sus 15 filas). Las filas son suyas, pero <b>las etiquetas las he puesto yo</b>, aplicando sus reglas y mis decisiones en los huecos, sobre el mismo MTO con el que diseñé el sistema. Para no evaluarme solo con lo que ya conozco, añadí un <b>stress set de 26 filas</b> (<code>stress_test.xlsx</code>) en formatos no vistos, etiquetado a ciegas antes de ejecutar y nunca usado para ajustar reglas. Me fío del primero para la lógica y del segundo para el riesgo de formato; ninguno sustituye a un gold de varias ingenierías etiquetado por compradores.</p>
+
+<h2>2 · La solución <span>· un motor, tres sistemas y los agentes que lo forman</span></h2>
+<h3>Un motor y tres sistemas</h3>
+<p>Las reglas dejan seis huecos sin respuesta (material, norma ausente, longitud sin unidad, acabado en sets, cantidades y coherencias). En vez de rellenarlos con un umbral único, el motor aplica las mismas reglas en tres sistemas que se diferencian solo en <b>qué hipótesis autorizan</b>. Cada línea indica qué hipótesis ha usado.</p>
+<table>
+<thead><tr><th>Sistema</th><th>Qué autoriza</th><th>Hipótesis</th><th>Cuándo se usa</th><th class="n">Filas completas (case)</th><th class="n">Ahorro / obra</th></tr></thead>
+<tr><td><b>S1 · Base</b></td><td>Solo reglas del cliente y deducción técnica verificada</td><td>HYP01 (pieza en singular sin número = 1)</td><td>Cuando se verifique la regla con el cliente</td><td class="n">1/15</td><td class="n">34.664 €</td></tr>
+<tr><td><b>S2 · Ampliado</b></td><td>Añade convenciones habituales del sector</td><td>HYP02 medida métrica: longitud sin unidad = mm · HYP03 columna MEDIDA → principal · HYP04 medida imperial: longitud sin unidad &gt; 40 = mm · HYP05 medida imperial: «1 1/8"» = «1-1/8"»</td><td>Tras validarlas con el cliente, en sombra y canario</td><td class="n">5/15</td><td class="n">42.421 €</td></tr>
+<tr><td><b>S3 · Extendido</b></td><td>Añade hipótesis que dependen del cliente</td><td>HYP06 columna MATERIAL: calidad → principal</td><td>Solo con su confirmación explícita</td><td class="n">5/15</td><td class="n">42.421 €</td></tr>
+</table>
+<p><small>S3 completa 2 piezas más que S2 pero ninguna fila más: sus sets siguen pendientes por otros datos. Una hipótesis aceptada por el cliente pasa a valer en los tres sistemas; si se revoca, sus líneas vuelven a revisión.</small></p>
+
+<h3>Agente a agente <span class="suave">· qué hace, por qué existe y qué pasa al KPI si se quita</span></h3>
+<table>
+<thead><tr><th>Agente</th><th>Qué hace</th><th>Por qué existe</th><th>Si se quita…</th></tr></thead>
+<tr><td><b>Lectura</b></td><td>Lee el Excel y clasifica las columnas por su contenido, no por su nombre</td><td>Cada ingeniería nombra y ordena distinto las columnas</td><td>No hay entrada: KPI 1 = 0 (estructural)</td></tr>
+<tr><td><b>Separación de la fila</b></td><td>Corta la fila en piezas por los conectores (WITH, CON, C/W…) y multiplicadores</td><td>Una fila = un set; se compra por pieza</td><td>Todo a revisión. El LLM de respaldo solo entra si no sabe cortar</td></tr>
+<tr><td><b>Asociación</b></td><td>Asigna cada valor a su pieza; las columnas MATERIAL/MEDIDA solo al principal; decide el alcance del acabado final</td><td>«…, 8.8, zincado» al final del set no dice a qué pieza va</td><td>Alcance del acabado: error silencioso <span class="mal">0 → 3</span> en el case y <span class="mal">1 → 3</span> en el stress</td></tr>
+<tr><td><b>Normalización</b></td><td>Diccionarios del cliente (nombre, material, acabado), su tabla DIN → ISO, grupos de calidad G1–G14</td><td>La RFQ agrupa por valor normalizado</td><td>Ninguna línea comparable con el gold: KPI 1 = 0 (estructural)</td></tr>
+<tr><td><b>Inferencia</b></td><td>Material desde calidad o norma, medida extrapolada en el set, cantidad por set; hipótesis según el sistema</td><td>El MTO casi nunca escribe todo</td><td>Extrapolar medida: automatización <span class="mal">12 → 11</span> líneas (case), <span class="mal">5 → 4</span> (stress)</td></tr>
+<tr><td><b>Verificación</b></td><td>Coherencias (tuerca 8.8, set con medidas distintas…) y validación de la equivalencia DIN → ISO</td><td>Señala, no corrige: lo incoherente no puede salir resuelto</td><td>Coherencias: error silencioso <span class="mal">0 → 1</span> (case) y <span class="mal">1 → 4</span> (stress). Equivalencias: sin cambio en los dos sets; pierde 11 avisos y deja pasar DIN 961/936 a una ISO errónea</td></tr>
+<tr><td><b>Políticas S1/S2/S3</b></td><td>Deciden qué hipótesis puede consolidar cada sistema</td><td>Separan lo verificado de lo que hay que validar con el cliente</td><td>Por hipótesis: HYP02 <b>+3 filas</b> (5.818 €/obra), HYP04 +1 (1.939 €), HYP01 +1 en S2, HYP06 +2 piezas y 0 filas, HYP03 y HYP05 sin casos en el case (HYP05 se aplica en el ítem 150 del stress)</td></tr>
+<tr><td><b>LLM de respaldo</b></td><td>Propone para el texto no interpretado; el motor solo acepta lo literal en la fila o confirmado por sus tablas</td><td>Formatos que las reglas no cubren; el único agente con modelo</td><td>Case: 0 llamadas. Stress: separa 3–4 de 6 filas, sin errores silenciosos; ~6,5 s por fila</td></tr>
+<tr><td><b>Revisión y salidas</b></td><td>Cola con motivo tipado, edición trazada, RFQ filtrable por grupo de calidad y cola de ingeniería</td><td>Lo que no se automatiza tiene que ser rápido de revisar</td><td>Sin revisión asistida, el ahorro baja de 42.421 € a 20.605 € por obra (S2)</td></tr>
+</table>
+
+<h2>3 · Resultados contra el KPI y dónde falla</h2>
+<table>
+<thead><tr><th>MTO del case · proyección a la obra</th><th class="n">S1</th><th class="n">S2</th><th class="n">S3</th></tr></thead>
+<tr><td>1 · Filas completas</td><td class="n">1/15</td><td class="n">5/15</td><td class="n">5/15</td></tr>
+<tr><td>2 · Ahorro asistido por obra</td><td class="n">34.664 €</td><td class="n">42.421 €</td><td class="n">42.421 €</td></tr>
+<tr><td>3 · Coste por fila · por obra</td><td class="n" colspan="3">0,000048 € · 4,81 € (10 % de filas con LLM)</td></tr>
+<tr><td>3 · Latencia por fila (1.000 filas)</td><td class="n" colspan="3">1,1 ms sin LLM · ~385 ms con 10 % de filas con LLM</td></tr>
+<tr><td>5 · Beneficio antes de errores</td><td class="n">34.659 €</td><td class="n">42.416 €</td><td class="n">42.416 €</td></tr>
+</table>
+<p class="junto"><b>Fallos por sistema y conjunto de prueba</b> (gold: MTO del cliente, 29 líneas; stress: 26 filas ciegas, 45 líneas; con el LLM activo y sin caché, como en producción):</p>
+<table>
+<thead><tr><th rowspan="2">Fallo (líneas)</th><th colspan="3" style="text-align:center">Gold</th><th colspan="3" style="text-align:center">Stress</th></tr>
+<tr><th class="n">S1</th><th class="n">S2</th><th class="n">S3</th><th class="n">S1</th><th class="n">S2</th><th class="n">S3</th></tr></thead>
+<tr><td class="ok">4 · Error silencioso</td><td class="n ok">0/4</td><td class="n ok">0/10</td><td class="n ok">0/12</td><td class="n ok">0/3</td><td class="n ok">0/8</td><td class="n ok">0/8</td></tr>
+<tr><td class="av">A revisión sin necesidad</td><td class="n">8</td><td class="n">2</td><td class="n">0</td><td class="n">16</td><td class="n">11</td><td class="n">11</td></tr>
+<tr><td class="mal">Sin separar (la fila va a revisión)</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">4</td><td class="n">4</td><td class="n">3</td></tr>
+</table>
+
+<h2>4 · La solución objetivo</h2>
+<table>
+<thead><tr><th>Sin restricción de tiempo</th><th>Hoy</th><th>Qué compra en KPI</th><th>Coste (estimado)</th></tr></thead>
+<tr><td><b>Gold de producción</b>: ≥ 300 líneas de 3–5 ingenierías, dos compradores etiquetando, tasa de error humana medida</td><td>14 filas del MTO del cliente + 26 ciegas, todas etiquetadas por mí</td><td>Convierte el KPI 4 en medida con intervalo (con L = 100 €, 0 errores en ~1.000 resueltas demuestran p &lt; p* = 0,29 % al 95 %) y da la referencia humana con la que comparar</td><td>~3 semanas; 2 compradores × 2 días</td></tr>
+<tr><td><b>Hipótesis validadas</b> en sombra y canario antes de activar S2/S3</td><td>S2/S3 son potenciales</td><td>S1 → S2 en producción: filas completas 1/15 → 5/15 y <b>+7.757 €/obra</b></td><td>4 semanas de sombra; firma del cliente</td></tr>
+<tr><td><b>Diff entre revisiones</b>: comparar cada revisión del MTO con la anterior y revisar solo las filas que cambian</td><td>Cada revisión se procesa y se revisa entera, aunque repita casi todas las filas de la anterior</td><td>Si cambia un 5 % de las filas por revisión (estimación), el tiempo humano de una obra baja de ~880 h a ~80 h: <b>unos 21.000 € más de ahorro por obra</b></td><td>~3–4 semanas de desarrollo</td></tr>
+<tr><td><b>LLM por API</b>, con caché y prompt versionado, que además reconozca descriptores de forma y de rosca (CSK, CARRIAGE, LARGE OD, BRIDA, rosca fina, UNC)</td><td>El LLM separa 3–4 de las 6 filas que el motor no sabe cortar, pero no reconoce descriptores: solo puede proponer calidad, acabado, material, norma o medida</td><td>Evitaría unas 6 revisiones de más del stress</td><td>~1 semana de desarrollo y ~5 € de API por obra</td></tr>
+<tr><td><b>Base técnica verificada con las normas oficiales</b>: qué pieza define cada norma, qué cambia al pasar de DIN a ISO y qué material corresponde a cada calidad</td><td>Contrastada con catálogos de fabricantes, no con el texto de las normas</td><td>Menos riesgo de error silencioso por un dato técnico mal puesto y avisos de norma completos</td><td>Compra de las normas y ~2 semanas</td></tr>
+<tr><td><b>Formato de cada ingeniería</b>: guardar cómo nombra y ordena sus columnas, y avisar cuando lo cambia</td><td>Las columnas se reconocen por un nombre o por su contenido; una cabecera desconocida se pierde sin avisar</td><td>No perder datos de las columnas: en el stress, leer la columna «Grade / Spec» como MATERIAL suma 2 materiales y 2 calidades acertados</td><td>~2 semanas</td></tr>
+</table>
+<p class="junto"><b>Puesta en producción</b></p>
+<table>
+<thead><tr><th>Paso</th><th>Qué se hace</th><th>Criterio para pasar al siguiente</th><th>Semanas</th></tr></thead>
+<tr><td><b>1. Gold y reglas firmadas</b></td><td>Gold de producción de varias ingenierías; el cliente firma las reglas, hipótesis y equivalencias del sistema</td><td>Gold cerrado y tasa de error humana medida; reglas e hipótesis aceptadas por escrito</td><td>1–3</td></tr>
+<tr><td><b>2. Endurecimiento</b></td><td>Base técnica contra las normas oficiales, formato de cada ingeniería, LLM por API con caché, escala (paginación y KPI en segundo plano)</td><td>Suite de regresión y gold sin errores silenciosos; un MTO de 20.000 filas procesado sin bloquear la aplicación</td><td>4–8</td></tr>
+<tr><td><b>3. Sombra</b></td><td>El sistema procesa las obras reales en paralelo al comprador; su salida no se usa, se compara con lo que hace la persona</td><td>Error medido por debajo de p* con intervalo de confianza; tasa de revisión real conocida</td><td>9–12</td></tr>
+<tr><td><b>4. Canario</b></td><td>La salida del sistema se usa en una parte de las obras; el resto sigue con el proceso actual</td><td>Sin errores silenciosos en la auditoría; error por debajo de p* en las obras del canario</td><td>13–14</td></tr>
+<tr><td><b>5. Piloto</b></td><td>La RFQ sale del sistema en una ingeniería completa; se audita el 10 % de lo resuelto y hay vuelta atrás al proceso actual si el error supera p*</td><td>Ahorro medido frente al estimado y error auditado por debajo de p*</td><td>desde la 15</td></tr>
+<tr><td><b>6. Extensión</b></td><td>Integración con el ERP, diff entre revisiones del MTO y nuevas familias de material</td><td>Cada ampliación repite sombra y canario antes de comprar con su salida</td><td>—</td></tr>
+</table>
+
+<h2>5 · Límites deliberados del diseño</h2>
+<ul>
+<li><b>No fijar un único umbral entre resuelta y revisión.</b> Cada convención que las reglas no cubren es una hipótesis con nombre, medida por separado (cuántas filas desbloquea, cuánto ahorra, qué tasa de error tolera) y activada por sistema. El cliente decide cuáles acepta en lugar de heredar mi criterio.</li>
+<li><b>No meter un modelo donde basta una tabla.</b> El LLM solo interpreta el texto que el motor no entiende. No decide valores, normas ni el estado, y su propuesta se rechaza si no está literal en la fila ni la confirman las tablas del motor. Coste del LLM en el MTO del case: 0 llamadas.</li>
+<li><b>No corregir la tabla de equivalencias del cliente.</b> DIN 961 → ISO 1665 y DIN 936 → ISO 4035 son técnicamente erróneas: se bloquean y se pide su autorización, en lugar de sustituirlas en silencio.</li>
+<li><b>No dar por bueno mi conocimiento técnico.</b> Cada dato técnico cita la norma de la que sale y está contrastado con fuentes externas; solo hay hipótesis con un comportamiento que se pueda medir.</li>
+<li><b>No contar un coste de infraestructura sin dato.</b> El coste del sistema es solo el LLM medido (0,000481 € por fila que lo usa) hasta que haya un despliegue real que medir.</li>
+</ul>
+
+<h2>6 · Qué rompe esto en producción</h2>
+<table>
+<thead><tr><th>Riesgo</th><th>Evidencia medida</th><th>Mitigación</th></tr></thead>
+<tr><td><b>1. Formatos de otras ingenierías</b></td><td>En el stress, con el LLM, 2–3/26 filas sin separar, 11 revisiones de más. Cada fila que usa el LLM tarda entre 3,8 s (set de coste) y 6,5 s (stress), frente a 1,1 ms sin él</td><td>Gold multi-ingeniería, mapeo de columnas, normalizar la notación de fracciones, alarma de deriva</td></tr>
+<tr><td><b>2. La cola se vuelve ruido</b> y el comprador deja de mirarla</td><td>11 de las 34 líneas enviadas a revisión en el stress eran resolubles</td><td>Motivos separados por responsable (ingeniería / compras), devolver en bloque lo que falta en el MTO, medir la tasa de revisión real en el piloto</td></tr>
+<tr><td><b>3. Conocimiento sin dueño ni verificar</b></td><td>Los tiempos de revisión (45 s / 5 s) no están medidos; la base técnica se contrastó con catálogos, no con las normas, y halló 5 datos incorrectos y 14 incompletos; las hipótesis las ha aceptado una sola persona</td><td>Firma del cliente de reglas e hipótesis, normas oficiales, reglas versionadas con suite de regresión y traza de la regla en cada línea</td></tr>
+<tr><td><b>4. Escala</b> con MTO grandes</td><td>Con 20.000 filas: la lista de líneas pesa 332 MB y tarda 40 s, la tabla 62 s en pintarse y el KPI 13,5 min, y mientras se calcula bloquea las demás cargas</td><td>Paginación en servidor, KPI en segundo plano y por lotes, proceso fuera del hilo de la API</td></tr>
+</table>
+</main>
+</body>
+</html>

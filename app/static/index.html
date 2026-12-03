@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MTO tornillería · Compras</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="marca">MTO tornillería <span class="marca-sub">Compras</span></div>
+    <span id="modo" class="chip chip-neutro" hidden></span>
+    <nav class="top-nav">
+      <a href="#/" id="nav-nueva" hidden>Cargar otro MTO</a>
+      <a href="#/administracion" id="nav-admin">Administración del cliente</a>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    <div id="aviso" class="aviso" role="alert" hidden></div>
+    <div id="estado" class="sr-only" aria-live="polite"></div>
+    <section id="vista" aria-live="off"></section>
+  </main>
+
+  <dialog id="dlg" aria-labelledby="dlg-titulo">
+    <form method="dialog" class="dlg-cuerpo">
+      <h2 id="dlg-titulo"></h2>
+      <div id="dlg-texto"></div>
+      <label id="dlg-check-wrap" class="check" hidden>
+        <input type="checkbox" id="dlg-check"> <span id="dlg-check-texto">He revisado estas incoherencias y confirmo los valores de la línea</span>
+      </label>
+      <div class="acciones">
+        <button value="cancel" class="btn">Cancelar</button>
+        <button value="ok" id="dlg-ok" class="btn btn-primario">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-regla" aria-labelledby="dlg-regla-titulo">
+    <form method="dialog" class="dlg-cuerpo">
+      <h2 id="dlg-regla-titulo"></h2>
+      <div id="dlg-regla-texto"></div>
+      <div class="acciones">
+        <button value="tabla" class="btn" id="dlg-regla-tabla">Ver en su pestaña</button>
+        <button value="cerrar" class="btn btn-primario" id="dlg-regla-cerrar">Cerrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>
